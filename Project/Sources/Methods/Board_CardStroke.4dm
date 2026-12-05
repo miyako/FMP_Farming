@@ -1,0 +1,17 @@
+#DECLARE($style : Text)
+Case of
+	: ($style="Blue")
+		RETURN(Board_RGB(139; 205; 233))
+	: ($style="Green")
+		RETURN(Board_RGB(130; 188; 84))
+	: ($style="Yellow")
+		RETURN(Board_RGB(243; 188; 43))
+	: ($style="Red")
+		RETURN(Board_RGB(248; 193; 197))
+	: ($style="Purple")
+		RETURN(Board_RGB(177; 93; 204))
+	: ($style="Gray")
+		RETURN(Board_RGB(170; 170; 170))
+	: (True)
+		RETURN(Board_RGB(208; 208; 208))
+End case

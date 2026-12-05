@@ -1,0 +1,190 @@
+{
+	"$4d": {
+		"version": "1.0",
+		"kind": "form"
+	},
+	"name": "AssigneeList",
+	"method": "method.4dm",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"css": "styleSheets.css",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 760,
+	"windowMinHeight": 560,
+	"windowMaxWidth": 760,
+	"windowMaxHeight": 560,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"pages": [
+		{
+			"objects": {
+				"bgAssigneeList": {
+					"type": "rectangle",
+					"name": "bgAssigneeList",
+					"left": 0,
+					"top": 0,
+					"width": 760,
+					"height": 560,
+					"class": "dialogBackground",
+					"sizingX": "grow",
+					"sizingY": "grow"
+				},
+				"title": {
+					"type": "text",
+					"name": "title",
+					"left": 24,
+					"top": 20,
+					"width": 300,
+					"height": 28,
+					"text": "担当者一覧",
+					"class": "dialogTitle"
+				},
+				"newButton": {
+					"type": "button",
+					"name": "newButton",
+					"left": 560,
+					"top": 16,
+					"width": 90,
+					"height": 32,
+					"text": "新規",
+					"style": "regular",
+					"method": "ObjectMethods/AssigneeListButtons.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"editButton": {
+					"type": "button",
+					"name": "editButton",
+					"left": 660,
+					"top": 16,
+					"width": 80,
+					"height": 32,
+					"text": "編集",
+					"style": "regular",
+					"method": "ObjectMethods/AssigneeListButtons.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"deleteButton": {
+					"type": "button",
+					"name": "deleteButton",
+					"left": 600,
+					"top": 56,
+					"width": 80,
+					"height": 32,
+					"text": "削除",
+					"style": "regular",
+					"method": "ObjectMethods/AssigneeListButtons.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"closeButton": {
+					"type": "button",
+					"name": "closeButton",
+					"left": 690,
+					"top": 56,
+					"width": 50,
+					"height": 32,
+					"text": "閉じる",
+					"style": "regular",
+					"action": "cancel"
+				},
+				"assigneeList": {
+					"type": "listbox",
+					"name": "assigneeList",
+					"left": 24,
+					"top": 100,
+					"width": 712,
+					"height": 420,
+					"listboxType": "collection",
+					"dataSource": "Form.assignees",
+					"currentItemSource": "Form.selectedAssignee",
+					"rowFillSource": "This.fillColor",
+					"rowStrokeSource": "This.strokeColor",
+					"rowHeight": "56px",
+					"resizingMode": "legacy",
+					"showHeaders": true,
+					"scrollbarVertical": "automatic",
+					"selectionMode": "single",
+					"verticalAlign": "middle",
+					"cls": "laneList",
+					"method": "ObjectMethods/AssigneeListButtons.4dm",
+					"events": [
+						"onDoubleClick"
+					],
+					"columns": [
+						{
+							"name": "colName",
+							"dataSource": "This.fullName",
+							"width": 160,
+							"minWidth": 96,
+							"truncateMode": "none",
+							"enterable": false
+						},
+						{
+							"name": "colDept",
+							"dataSource": "This.department",
+							"width": 140,
+							"minWidth": 84,
+							"truncateMode": "none",
+							"enterable": false
+						},
+						{
+							"name": "colPhone",
+							"dataSource": "This.phone",
+							"width": 130,
+							"minWidth": 78,
+							"truncateMode": "none",
+							"enterable": false
+						},
+						{
+							"name": "colEmail",
+							"dataSource": "This.email",
+							"width": 200,
+							"minWidth": 120,
+							"truncateMode": "none",
+							"enterable": false
+						},
+						{
+							"name": "colStyle",
+							"dataSource": "This.kanbanStyle",
+							"width": 80,
+							"minWidth": 48,
+							"truncateMode": "none",
+							"enterable": false
+						}
+					]
+				},
+				"message": {
+					"type": "input",
+					"name": "message",
+					"left": 24,
+					"top": 528,
+					"width": 712,
+					"height": 22,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"class": "messageText",
+					"enterable": false,
+					"borderStyle": "none"
+				}
+			},
+			"entryOrder": [
+				"bgAssigneeList",
+				"title",
+				"newButton",
+				"editButton",
+				"deleteButton",
+				"closeButton",
+				"assigneeList",
+				"message"
+			]
+		}
+	]
+}

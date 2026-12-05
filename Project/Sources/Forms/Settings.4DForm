@@ -1,0 +1,258 @@
+{
+	"$4d": {
+		"version": "1.0",
+		"kind": "form"
+	},
+	"name": "Settings",
+	"method": "method.4dm",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"css": "styleSheets.css",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 560,
+	"windowMinHeight": 640,
+	"windowMaxWidth": 560,
+	"windowMaxHeight": 640,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"pages": [
+		{
+			"objects": {
+				"bgSettings": {
+					"type": "rectangle",
+					"name": "bgSettings",
+					"left": 0,
+					"top": 0,
+					"width": 560,
+					"height": 640,
+					"class": "dialogBackground",
+					"sizingX": "grow",
+					"sizingY": "grow"
+				},
+				"title": {
+					"type": "text",
+					"name": "title",
+					"left": 24,
+					"top": 20,
+					"width": 300,
+					"height": 28,
+					"text": "設定",
+					"class": "dialogTitle"
+				},
+				"systemTitleLabel": {
+					"type": "text",
+					"name": "systemTitleLabel",
+					"left": 24,
+					"top": 64,
+					"width": 140,
+					"height": 22,
+					"text": "システム名",
+					"class": "fieldLabel"
+				},
+				"systemTitle": {
+					"type": "input",
+					"name": "systemTitle",
+					"left": 170,
+					"top": 62,
+					"width": 370,
+					"height": 28,
+					"dataSource": "Form.systemTitle",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"companyNameLabel": {
+					"type": "text",
+					"name": "companyNameLabel",
+					"left": 24,
+					"top": 104,
+					"width": 140,
+					"height": 22,
+					"text": "会社名",
+					"class": "fieldLabel"
+				},
+				"companyName": {
+					"type": "input",
+					"name": "companyName",
+					"left": 170,
+					"top": 102,
+					"width": 370,
+					"height": 28,
+					"dataSource": "Form.companyName",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"companyPostalCodeLabel": {
+					"type": "text",
+					"name": "companyPostalCodeLabel",
+					"left": 24,
+					"top": 144,
+					"width": 140,
+					"height": 22,
+					"text": "郵便番号",
+					"class": "fieldLabel"
+				},
+				"companyPostalCode": {
+					"type": "input",
+					"name": "companyPostalCode",
+					"left": 170,
+					"top": 142,
+					"width": 370,
+					"height": 28,
+					"dataSource": "Form.companyPostalCode",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"companyAddressLabel": {
+					"type": "text",
+					"name": "companyAddressLabel",
+					"left": 24,
+					"top": 184,
+					"width": 140,
+					"height": 22,
+					"text": "住所",
+					"class": "fieldLabel"
+				},
+				"companyAddress": {
+					"type": "input",
+					"name": "companyAddress",
+					"left": 170,
+					"top": 182,
+					"width": 370,
+					"height": 28,
+					"dataSource": "Form.companyAddress",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"companyEmailLabel": {
+					"type": "text",
+					"name": "companyEmailLabel",
+					"left": 24,
+					"top": 224,
+					"width": 140,
+					"height": 22,
+					"text": "メール",
+					"class": "fieldLabel"
+				},
+				"companyEmail": {
+					"type": "input",
+					"name": "companyEmail",
+					"left": 170,
+					"top": 222,
+					"width": 370,
+					"height": 28,
+					"dataSource": "Form.companyEmail",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"companyPhoneLabel": {
+					"type": "text",
+					"name": "companyPhoneLabel",
+					"left": 24,
+					"top": 264,
+					"width": 140,
+					"height": 22,
+					"text": "電話",
+					"class": "fieldLabel"
+				},
+				"companyPhone": {
+					"type": "input",
+					"name": "companyPhone",
+					"left": 170,
+					"top": 262,
+					"width": 370,
+					"height": 28,
+					"dataSource": "Form.companyPhone",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"kanbanConfigLabel": {
+					"type": "text",
+					"name": "kanbanConfigLabel",
+					"left": 24,
+					"top": 304,
+					"width": 140,
+					"height": 22,
+					"text": "カンバン設定(JSON)",
+					"class": "fieldLabel"
+				},
+				"kanbanConfig": {
+					"type": "input",
+					"name": "kanbanConfig",
+					"left": 170,
+					"top": 302,
+					"width": 370,
+					"height": 90,
+					"dataSource": "Form.kanbanConfig",
+					"dataSourceTypeHint": "text",
+					"class": "formControl",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"enterable": true
+				},
+				"message": {
+					"type": "input",
+					"name": "message",
+					"left": 24,
+					"top": 404,
+					"width": 516,
+					"height": 22,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"class": "messageText",
+					"enterable": false,
+					"borderStyle": "none"
+				},
+				"saveButton": {
+					"type": "button",
+					"name": "saveButton",
+					"left": 170,
+					"top": 436,
+					"width": 120,
+					"height": 32,
+					"text": "保存",
+					"style": "regular",
+					"method": "ObjectMethods/SettingsButtons.4dm",
+					"events": [
+						"onClick"
+					],
+					"defaultButton": true
+				},
+				"cancelButton": {
+					"type": "button",
+					"name": "cancelButton",
+					"left": 300,
+					"top": 436,
+					"width": 120,
+					"height": 32,
+					"text": "キャンセル",
+					"style": "regular",
+					"action": "cancel"
+				}
+			},
+			"entryOrder": [
+				"bgSettings",
+				"title",
+				"systemTitleLabel",
+				"systemTitle",
+				"companyNameLabel",
+				"companyName",
+				"companyPostalCodeLabel",
+				"companyPostalCode",
+				"companyAddressLabel",
+				"companyAddress",
+				"companyEmailLabel",
+				"companyEmail",
+				"companyPhoneLabel",
+				"companyPhone",
+				"kanbanConfigLabel",
+				"kanbanConfig",
+				"message",
+				"saveButton",
+				"cancelButton"
+			]
+		}
+	]
+}

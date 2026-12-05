@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_Farming" uuid="B0010000000000000000000000000000" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Assignees" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="sourceKey" uuid="F0010002000000000000000000000000" type="14" id="2"/>
+		<field name="lastName" uuid="F0010003000000000000000000000000" type="14" id="3"/>
+		<field name="firstName" uuid="F0010004000000000000000000000000" type="14" id="4"/>
+		<field name="fullName" uuid="F0010005000000000000000000000000" type="14" id="5"/>
+		<field name="department" uuid="F0010006000000000000000000000000" type="14" id="6"/>
+		<field name="phone" uuid="F0010007000000000000000000000000" type="14" id="7"/>
+		<field name="email" uuid="F0010008000000000000000000000000" type="14" id="8"/>
+		<field name="kanbanStyle" uuid="F0010009000000000000000000000000" type="14" id="9"/>
+		<field name="photo" uuid="F0010010000000000000000000000000" type="12" id="10"/>
+		<field name="sourceCreatedAt" uuid="F0010011000000000000000000000000" type="14" id="11"/>
+		<field name="sourceModifiedAt" uuid="F0010012000000000000000000000000" type="14" id="12"/>
+		<field name="sourceCreatedBy" uuid="F0010013000000000000000000000000" type="14" id="13"/>
+		<field name="sourceModifiedBy" uuid="F0010014000000000000000000000000" type="14" id="14"/>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="Tasks" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="sourceKey" uuid="F0020002000000000000000000000000" type="14" id="2"/>
+		<field name="title" uuid="F0020003000000000000000000000000" type="14" id="3"/>
+		<field name="status" uuid="F0020004000000000000000000000000" type="14" id="4"/>
+		<field name="startDate" uuid="F0020005000000000000000000000000" type="8" id="5"/>
+		<field name="endDate" uuid="F0020006000000000000000000000000" type="8" id="6"/>
+		<field name="description" uuid="F0020007000000000000000000000000" type="14" id="7"/>
+		<field name="sortOrder" uuid="F0020008000000000000000000000000" type="4" id="8"/>
+		<field name="assignedTo" uuid="F0020009000000000000000000000000" type="14" id="9"/>
+		<field name="kanbanStyle" uuid="F0020010000000000000000000000000" type="14" id="10"/>
+		<field name="alertDays" uuid="F0020011000000000000000000000000" type="4" id="11"/>
+		<field name="taskNumber" uuid="F0020012000000000000000000000000" type="14" id="12"/>
+		<field name="assigneeID" uuid="F0020013000000000000000000000000" type="4" id="13"/>
+		<field name="sourceAssigneeKey" uuid="F0020014000000000000000000000000" type="14" id="14"/>
+		<field name="sourceCreatedAt" uuid="F0020015000000000000000000000000" type="14" id="15"/>
+		<field name="sourceModifiedAt" uuid="F0020016000000000000000000000000" type="14" id="16"/>
+		<field name="sourceCreatedBy" uuid="F0020017000000000000000000000000" type="14" id="17"/>
+		<field name="sourceModifiedBy" uuid="F0020018000000000000000000000000" type="14" id="18"/>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="Attachments" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="sourceKey" uuid="F0030002000000000000000000000000" type="14" id="2"/>
+		<field name="fileName" uuid="F0030003000000000000000000000000" type="14" id="3"/>
+		<field name="description" uuid="F0030004000000000000000000000000" type="14" id="4"/>
+		<field name="fileData" uuid="F0030005000000000000000000000000" type="18" id="5"/>
+		<field name="taskID" uuid="F0030006000000000000000000000000" type="4" id="6"/>
+		<field name="sourceCreatedAt" uuid="F0030007000000000000000000000000" type="14" id="7"/>
+		<field name="sourceModifiedAt" uuid="F0030008000000000000000000000000" type="14" id="8"/>
+		<field name="sourceCreatedBy" uuid="F0030009000000000000000000000000" type="14" id="9"/>
+		<field name="sourceModifiedBy" uuid="F0030010000000000000000000000000" type="14" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<table name="SystemSettings" uuid="A0040000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="sourceKey" uuid="F0040002000000000000000000000000" type="14" id="2"/>
+		<field name="systemTitle" uuid="F0040003000000000000000000000000" type="14" id="3"/>
+		<field name="companyName" uuid="F0040004000000000000000000000000" type="14" id="4"/>
+		<field name="companyPostalCode" uuid="F0040005000000000000000000000000" type="14" id="5"/>
+		<field name="companyAddress" uuid="F0040006000000000000000000000000" type="14" id="6"/>
+		<field name="companyEmail" uuid="F0040007000000000000000000000000" type="14" id="7"/>
+		<field name="companyPhone" uuid="F0040008000000000000000000000000" type="14" id="8"/>
+		<field name="systemLogoFileName" uuid="F0040009000000000000000000000000" type="14" id="9"/>
+		<field name="companyLogoFileName" uuid="F0040010000000000000000000000000" type="14" id="10"/>
+		<field name="updateLog" uuid="F0040011000000000000000000000000" type="14" id="11"/>
+		<field name="kanbanConfig" uuid="F0040012000000000000000000000000" type="14" id="12"/>
+		<field name="flagExp" uuid="F0040013000000000000000000000000" type="4" id="13"/>
+		<field name="sourceCreatedAt" uuid="F0040014000000000000000000000000" type="14" id="14"/>
+		<field name="sourceModifiedAt" uuid="F0040015000000000000000000000000" type="14" id="15"/>
+		<field name="sourceCreatedBy" uuid="F0040016000000000000000000000000" type="14" id="16"/>
+		<field name="sourceModifiedBy" uuid="F0040017000000000000000000000000" type="14" id="17"/>
+		<primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+	</table>
+	<relation name_Nto1="assignee" name_1toN="tasks" uuid="D0010001000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1" foreign_key="false">
+		<related_field kind="source">
+			<field_ref uuid="F0020013000000000000000000000000" name="assigneeID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Assignees"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation name_Nto1="task" name_1toN="attachments" uuid="D0020001000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1" foreign_key="false">
+		<related_field kind="source">
+			<field_ref uuid="F0030006000000000000000000000000" name="taskID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Attachments"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Assignees"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0010002000000000000000000000000" type="7">
+		<field_ref uuid="F0010002000000000000000000000000" name="sourceKey">
+			<table_ref uuid="A0010000000000000000000000000000" name="Assignees"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0020002000000000000000000000000" type="7">
+		<field_ref uuid="F0020002000000000000000000000000" name="sourceKey">
+			<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0020004000000000000000000000000" type="7">
+		<field_ref uuid="F0020004000000000000000000000000" name="status">
+			<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0020008000000000000000000000000" type="7">
+		<field_ref uuid="F0020008000000000000000000000000" name="sortOrder">
+			<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0020013000000000000000000000000" type="3">
+		<field_ref uuid="F0020013000000000000000000000000" name="assigneeID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" name="statusSort" uuid="C0020100000000000000000000000000" type="1">
+		<field_ref uuid="F0020004000000000000000000000000" name="status">
+			<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+		<field_ref uuid="F0020008000000000000000000000000" name="sortOrder">
+			<table_ref uuid="A0020000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Attachments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0030002000000000000000000000000" type="7">
+		<field_ref uuid="F0030002000000000000000000000000" name="sourceKey">
+			<table_ref uuid="A0030000000000000000000000000000" name="Attachments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0030006000000000000000000000000" type="3">
+		<field_ref uuid="F0030006000000000000000000000000" name="taskID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Attachments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
+		<field_ref uuid="F0040001000000000000000000000000" name="ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="SystemSettings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0040002000000000000000000000000" type="7">
+		<field_ref uuid="F0040002000000000000000000000000" name="sourceKey">
+			<table_ref uuid="A0040000000000000000000000000000" name="SystemSettings"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
+</base>

@@ -1,0 +1,279 @@
+{
+	"$4d": {
+		"version": "1.0",
+		"kind": "form"
+	},
+	"name": "AssigneeEdit",
+	"method": "method.4dm",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"css": "styleSheets.css",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 520,
+	"windowMinHeight": 620,
+	"windowMaxWidth": 520,
+	"windowMaxHeight": 620,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"pages": [
+		{
+			"objects": {
+				"bgAssigneeEdit": {
+					"type": "rectangle",
+					"name": "bgAssigneeEdit",
+					"left": 0,
+					"top": 0,
+					"width": 520,
+					"height": 620,
+					"class": "dialogBackground",
+					"sizingX": "grow",
+					"sizingY": "grow"
+				},
+				"title": {
+					"type": "text",
+					"name": "title",
+					"left": 24,
+					"top": 20,
+					"width": 300,
+					"height": 28,
+					"text": "担当者編集",
+					"class": "dialogTitle"
+				},
+				"lastNameLabel": {
+					"type": "text",
+					"name": "lastNameLabel",
+					"left": 24,
+					"top": 64,
+					"width": 140,
+					"height": 22,
+					"text": "姓",
+					"class": "fieldLabel"
+				},
+				"lastName": {
+					"type": "input",
+					"name": "lastName",
+					"left": 170,
+					"top": 62,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.lastName",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"firstNameLabel": {
+					"type": "text",
+					"name": "firstNameLabel",
+					"left": 24,
+					"top": 104,
+					"width": 140,
+					"height": 22,
+					"text": "名",
+					"class": "fieldLabel"
+				},
+				"firstName": {
+					"type": "input",
+					"name": "firstName",
+					"left": 170,
+					"top": 102,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.firstName",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"fullNameLabel": {
+					"type": "text",
+					"name": "fullNameLabel",
+					"left": 24,
+					"top": 144,
+					"width": 140,
+					"height": 22,
+					"text": "表示名",
+					"class": "fieldLabel"
+				},
+				"fullName": {
+					"type": "input",
+					"name": "fullName",
+					"left": 170,
+					"top": 142,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.fullName",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"departmentLabel": {
+					"type": "text",
+					"name": "departmentLabel",
+					"left": 24,
+					"top": 184,
+					"width": 140,
+					"height": 22,
+					"text": "部署",
+					"class": "fieldLabel"
+				},
+				"department": {
+					"type": "input",
+					"name": "department",
+					"left": 170,
+					"top": 182,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.department",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"phoneLabel": {
+					"type": "text",
+					"name": "phoneLabel",
+					"left": 24,
+					"top": 224,
+					"width": 140,
+					"height": 22,
+					"text": "電話",
+					"class": "fieldLabel"
+				},
+				"phone": {
+					"type": "input",
+					"name": "phone",
+					"left": 170,
+					"top": 222,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.phone",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"emailLabel": {
+					"type": "text",
+					"name": "emailLabel",
+					"left": 24,
+					"top": 264,
+					"width": 140,
+					"height": 22,
+					"text": "メール",
+					"class": "fieldLabel"
+				},
+				"email": {
+					"type": "input",
+					"name": "email",
+					"left": 170,
+					"top": 262,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.email",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"styleLabel": {
+					"type": "text",
+					"name": "styleLabel",
+					"left": 24,
+					"top": 304,
+					"width": 140,
+					"height": 22,
+					"text": "カード色",
+					"class": "fieldLabel"
+				},
+				"kanbanStyle": {
+					"type": "dropdown",
+					"name": "kanbanStyle",
+					"left": 170,
+					"top": 302,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.kanbanStyle",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"Gray",
+						"Blue",
+						"Green",
+						"Yellow",
+						"Red",
+						"Purple"
+					],
+					"saveAs": "value",
+					"class": "formControl"
+				},
+				"message": {
+					"type": "input",
+					"name": "message",
+					"left": 24,
+					"top": 348,
+					"width": 466,
+					"height": 22,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"class": "messageText",
+					"enterable": false,
+					"borderStyle": "none"
+				},
+				"saveButton": {
+					"type": "button",
+					"name": "saveButton",
+					"left": 170,
+					"top": 380,
+					"width": 120,
+					"height": 32,
+					"text": "保存",
+					"style": "regular",
+					"method": "ObjectMethods/AssigneeEditButtons.4dm",
+					"events": [
+						"onClick"
+					],
+					"defaultButton": true
+				},
+				"deleteButton": {
+					"type": "button",
+					"name": "deleteButton",
+					"left": 300,
+					"top": 380,
+					"width": 120,
+					"height": 32,
+					"text": "削除",
+					"style": "regular",
+					"method": "ObjectMethods/AssigneeEditButtons.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"cancelButton": {
+					"type": "button",
+					"name": "cancelButton",
+					"left": 360,
+					"top": 380,
+					"width": 120,
+					"height": 32,
+					"text": "キャンセル",
+					"style": "regular",
+					"action": "cancel"
+				}
+			},
+			"entryOrder": [
+				"bgAssigneeEdit",
+				"title",
+				"lastNameLabel",
+				"lastName",
+				"firstNameLabel",
+				"firstName",
+				"fullNameLabel",
+				"fullName",
+				"departmentLabel",
+				"department",
+				"phoneLabel",
+				"phone",
+				"emailLabel",
+				"email",
+				"styleLabel",
+				"kanbanStyle",
+				"message",
+				"saveButton",
+				"deleteButton",
+				"cancelButton"
+			]
+		}
+	]
+}

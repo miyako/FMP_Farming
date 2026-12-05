@@ -1,0 +1,30 @@
+.boardBackground { fill: #F3F6FA; }
+.headerBand { fill: #FFFFFF; stroke: #D1D5DB; }
+.headerTitle { stroke: #111827; fontSize: 18px; fontWeight: bold; }
+.headerSubtitle { stroke: #6B7280; fontSize: 12px; }
+.filterLabel { stroke: #374151; fontSize: 12px; }
+.lanePanel { fill: #FFFFFF; stroke: #D1D5DB; borderRadius: 10; }
+.laneTitle { stroke: #111827; fontSize: 15px; fontWeight: bold; }
+.laneCount { stroke: #6B7280; fontSize: 12px; }
+.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; }
+.dialogBackground { fill: #FFFFFF; stroke: #D1D5DB; }
+.dialogTitle { stroke: #111827; fontSize: 18px; fontWeight: bold; }
+.fieldLabel { stroke: #374151; fontSize: 12px; }
+.statusText { stroke: #6B7280; fontSize: 12px; }
+.messageText { stroke: #B91C1C; fontSize: 12px; }
+@media (prefers-color-scheme: dark) {
+	.boardBackground { fill: #1E2430; }
+	.headerBand { fill: #263142; stroke: #3A4356; }
+	.headerTitle { stroke: #F3F4F6; }
+	.headerSubtitle { stroke: #9CA3AF; }
+	.filterLabel { stroke: #D1D5DB; }
+	.lanePanel { fill: #263142; stroke: #3A4356; }
+	.laneTitle { stroke: #F3F4F6; }
+	.laneCount { stroke: #9CA3AF; }
+	.laneList { fill: #263142; }
+	.dialogBackground { fill: #263142; stroke: #3A4356; }
+	.dialogTitle { stroke: #F3F4F6; }
+	.fieldLabel { stroke: #D1D5DB; }
+	.statusText { stroke: #9CA3AF; }
+	.messageText { stroke: #FCA5A5; }
+}

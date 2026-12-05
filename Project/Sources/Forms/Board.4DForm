@@ -1,0 +1,644 @@
+{
+	"$4d": {
+		"version": "1.0",
+		"kind": "form"
+	},
+	"name": "Board",
+	"method": "method.4dm",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"css": "styleSheets.css",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1180,
+	"windowMinHeight": 720,
+	"windowMaxWidth": 1180,
+	"windowMaxHeight": 720,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"pages": [
+		{
+			"objects": {
+				"bgBoard": {
+					"type": "rectangle",
+					"name": "bgBoard",
+					"left": 0,
+					"top": 0,
+					"width": 1180,
+					"height": 720,
+					"class": "boardBackground",
+					"sizingX": "grow",
+					"sizingY": "grow"
+				},
+				"headerBand": {
+					"type": "rectangle",
+					"name": "headerBand",
+					"left": 0,
+					"top": 0,
+					"width": 1180,
+					"height": 64,
+					"class": "headerBand",
+					"sizingX": "grow"
+				},
+				"appTitle": {
+					"type": "text",
+					"name": "appTitle",
+					"left": 24,
+					"top": 12,
+					"width": 360,
+					"height": 28,
+					"text": "農業タスク管理",
+					"class": "headerTitle"
+				},
+				"companyName": {
+					"type": "text",
+					"name": "companyName",
+					"left": 24,
+					"top": 40,
+					"width": 360,
+					"height": 18,
+					"text": "株式会社スプラッシュ",
+					"class": "headerSubtitle"
+				},
+				"newTaskButton": {
+					"type": "button",
+					"name": "newTaskButton",
+					"left": 850,
+					"top": 16,
+					"width": 130,
+					"height": 32,
+					"text": "新規タスク",
+					"style": "regular",
+					"method": "ObjectMethods/BoardButtons.4dm",
+					"class": "primaryButton",
+					"events": [
+						"onClick"
+					]
+				},
+				"assigneesButton": {
+					"type": "button",
+					"name": "assigneesButton",
+					"left": 990,
+					"top": 16,
+					"width": 110,
+					"height": 32,
+					"text": "担当者",
+					"style": "regular",
+					"method": "ObjectMethods/BoardButtons.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"settingsButton": {
+					"type": "button",
+					"name": "settingsButton",
+					"left": 1110,
+					"top": 16,
+					"width": 70,
+					"height": 32,
+					"text": "設定",
+					"style": "regular",
+					"method": "ObjectMethods/BoardButtons.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"statusFilter": {
+					"type": "dropdown",
+					"name": "statusFilter",
+					"left": 24,
+					"top": 78,
+					"width": 150,
+					"height": 28,
+					"dataSource": "Form.statusFilter",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"すべて",
+						"予定",
+						"進行中",
+						"終了",
+						"完了"
+					],
+					"saveAs": "value",
+					"class": "formControl",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/BoardFilters.4dm"
+				},
+				"assigneeFilter": {
+					"type": "dropdown",
+					"name": "assigneeFilter",
+					"left": 184,
+					"top": 78,
+					"width": 190,
+					"height": 28,
+					"dataSource": "Form.assigneeFilter",
+					"dataSourceTypeHint": "object",
+					"class": "formControl",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/BoardFilters.4dm"
+				},
+				"searchInput": {
+					"type": "input",
+					"name": "searchInput",
+					"left": 384,
+					"top": 78,
+					"width": 240,
+					"height": 28,
+					"dataSource": "Form.searchText",
+					"dataSourceTypeHint": "text",
+					"class": "formControl",
+					"method": "ObjectMethods/BoardFilters.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"refreshButton": {
+					"type": "button",
+					"name": "refreshButton",
+					"left": 634,
+					"top": 74,
+					"width": 90,
+					"height": 32,
+					"text": "再読込",
+					"style": "regular",
+					"method": "ObjectMethods/BoardButtons.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"selectedTaskTitle": {
+					"type": "input",
+					"name": "selectedTaskTitle",
+					"left": 740,
+					"top": 80,
+					"width": 420,
+					"height": 24,
+					"dataSource": "Form.selectedTaskTitle",
+					"dataSourceTypeHint": "text",
+					"class": "statusText",
+					"enterable": false,
+					"borderStyle": "none"
+				},
+				"boardMessage": {
+					"type": "input",
+					"name": "boardMessage",
+					"left": 24,
+					"top": 110,
+					"width": 500,
+					"height": 18,
+					"dataSource": "Form.boardMessage",
+					"dataSourceTypeHint": "text",
+					"class": "statusText",
+					"enterable": false,
+					"borderStyle": "none"
+				},
+				"lanePanel0": {
+					"type": "rectangle",
+					"name": "lanePanel0",
+					"left": 20,
+					"top": 132,
+					"width": 284,
+					"height": 556,
+					"class": "lanePanel"
+				},
+				"laneTitle0": {
+					"type": "text",
+					"name": "laneTitle0",
+					"left": 32,
+					"top": 140,
+					"width": 200,
+					"height": 24,
+					"text": "予定",
+					"class": "laneTitle"
+				},
+				"laneCount0": {
+					"type": "input",
+					"name": "laneCount0",
+					"left": 220,
+					"top": 142,
+					"width": 60,
+					"height": 20,
+					"dataSource": "Form.laneCount0",
+					"dataSourceTypeHint": "integer",
+					"class": "laneCount",
+					"enterable": false,
+					"borderStyle": "none",
+					"textAlign": "right"
+				},
+				"laneList0": {
+					"type": "listbox",
+					"name": "laneList0",
+					"left": 28,
+					"top": 172,
+					"width": 276,
+					"height": 500,
+					"listboxType": "collection",
+					"dataSource": "Form.lane0",
+					"currentItemSource": "Form.lane0Current",
+					"rowFillSource": "This.fillColor",
+					"rowStrokeSource": "This.strokeColor",
+					"rowHeight": "64px",
+					"resizingMode": "legacy",
+					"showHeaders": false,
+					"scrollbarVertical": "automatic",
+					"selectionMode": "single",
+					"verticalAlign": "middle",
+					"cls": "laneList",
+					"columns": [
+						{
+							"name": "colTitle",
+							"dataSource": "This.title",
+							"width": 150,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"wordwrap": "normal",
+							"rowHeightAuto": true,
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colPeriod",
+							"dataSource": "This.period",
+							"width": 96,
+							"minWidth": 57,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colAssignee",
+							"dataSource": "This.assigneeName",
+							"width": 84,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colStyle",
+							"dataSource": "This.styleLabel",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						}
+					],
+					"method": "ObjectMethods/TaskLists.4dm",
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick"
+					]
+				},
+				"lanePanel1": {
+					"type": "rectangle",
+					"name": "lanePanel1",
+					"left": 312,
+					"top": 132,
+					"width": 284,
+					"height": 556,
+					"class": "lanePanel"
+				},
+				"laneTitle1": {
+					"type": "text",
+					"name": "laneTitle1",
+					"left": 324,
+					"top": 140,
+					"width": 200,
+					"height": 24,
+					"text": "進行中",
+					"class": "laneTitle"
+				},
+				"laneCount1": {
+					"type": "input",
+					"name": "laneCount1",
+					"left": 512,
+					"top": 142,
+					"width": 60,
+					"height": 20,
+					"dataSource": "Form.laneCount1",
+					"dataSourceTypeHint": "integer",
+					"class": "laneCount",
+					"enterable": false,
+					"borderStyle": "none",
+					"textAlign": "right"
+				},
+				"laneList1": {
+					"type": "listbox",
+					"name": "laneList1",
+					"left": 320,
+					"top": 172,
+					"width": 276,
+					"height": 500,
+					"listboxType": "collection",
+					"dataSource": "Form.lane1",
+					"currentItemSource": "Form.lane1Current",
+					"rowFillSource": "This.fillColor",
+					"rowStrokeSource": "This.strokeColor",
+					"rowHeight": "64px",
+					"resizingMode": "legacy",
+					"showHeaders": false,
+					"scrollbarVertical": "automatic",
+					"selectionMode": "single",
+					"verticalAlign": "middle",
+					"cls": "laneList",
+					"columns": [
+						{
+							"name": "colTitle",
+							"dataSource": "This.title",
+							"width": 150,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"wordwrap": "normal",
+							"rowHeightAuto": true,
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colPeriod",
+							"dataSource": "This.period",
+							"width": 96,
+							"minWidth": 57,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colAssignee",
+							"dataSource": "This.assigneeName",
+							"width": 84,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colStyle",
+							"dataSource": "This.styleLabel",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						}
+					],
+					"method": "ObjectMethods/TaskLists.4dm",
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick"
+					]
+				},
+				"lanePanel2": {
+					"type": "rectangle",
+					"name": "lanePanel2",
+					"left": 604,
+					"top": 132,
+					"width": 284,
+					"height": 556,
+					"class": "lanePanel"
+				},
+				"laneTitle2": {
+					"type": "text",
+					"name": "laneTitle2",
+					"left": 616,
+					"top": 140,
+					"width": 200,
+					"height": 24,
+					"text": "終了",
+					"class": "laneTitle"
+				},
+				"laneCount2": {
+					"type": "input",
+					"name": "laneCount2",
+					"left": 804,
+					"top": 142,
+					"width": 60,
+					"height": 20,
+					"dataSource": "Form.laneCount2",
+					"dataSourceTypeHint": "integer",
+					"class": "laneCount",
+					"enterable": false,
+					"borderStyle": "none",
+					"textAlign": "right"
+				},
+				"laneList2": {
+					"type": "listbox",
+					"name": "laneList2",
+					"left": 612,
+					"top": 172,
+					"width": 276,
+					"height": 500,
+					"listboxType": "collection",
+					"dataSource": "Form.lane2",
+					"currentItemSource": "Form.lane2Current",
+					"rowFillSource": "This.fillColor",
+					"rowStrokeSource": "This.strokeColor",
+					"rowHeight": "64px",
+					"resizingMode": "legacy",
+					"showHeaders": false,
+					"scrollbarVertical": "automatic",
+					"selectionMode": "single",
+					"verticalAlign": "middle",
+					"cls": "laneList",
+					"columns": [
+						{
+							"name": "colTitle",
+							"dataSource": "This.title",
+							"width": 150,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"wordwrap": "normal",
+							"rowHeightAuto": true,
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colPeriod",
+							"dataSource": "This.period",
+							"width": 96,
+							"minWidth": 57,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colAssignee",
+							"dataSource": "This.assigneeName",
+							"width": 84,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colStyle",
+							"dataSource": "This.styleLabel",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						}
+					],
+					"method": "ObjectMethods/TaskLists.4dm",
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick"
+					]
+				},
+				"lanePanel3": {
+					"type": "rectangle",
+					"name": "lanePanel3",
+					"left": 896,
+					"top": 132,
+					"width": 284,
+					"height": 556,
+					"class": "lanePanel"
+				},
+				"laneTitle3": {
+					"type": "text",
+					"name": "laneTitle3",
+					"left": 908,
+					"top": 140,
+					"width": 200,
+					"height": 24,
+					"text": "完了",
+					"class": "laneTitle"
+				},
+				"laneCount3": {
+					"type": "input",
+					"name": "laneCount3",
+					"left": 1096,
+					"top": 142,
+					"width": 60,
+					"height": 20,
+					"dataSource": "Form.laneCount3",
+					"dataSourceTypeHint": "integer",
+					"class": "laneCount",
+					"enterable": false,
+					"borderStyle": "none",
+					"textAlign": "right"
+				},
+				"laneList3": {
+					"type": "listbox",
+					"name": "laneList3",
+					"left": 904,
+					"top": 172,
+					"width": 276,
+					"height": 500,
+					"listboxType": "collection",
+					"dataSource": "Form.lane3",
+					"currentItemSource": "Form.lane3Current",
+					"rowFillSource": "This.fillColor",
+					"rowStrokeSource": "This.strokeColor",
+					"rowHeight": "64px",
+					"resizingMode": "legacy",
+					"showHeaders": false,
+					"scrollbarVertical": "automatic",
+					"selectionMode": "single",
+					"verticalAlign": "middle",
+					"cls": "laneList",
+					"columns": [
+						{
+							"name": "colTitle",
+							"dataSource": "This.title",
+							"width": 150,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"wordwrap": "normal",
+							"rowHeightAuto": true,
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colPeriod",
+							"dataSource": "This.period",
+							"width": 96,
+							"minWidth": 57,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colAssignee",
+							"dataSource": "This.assigneeName",
+							"width": 84,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						},
+						{
+							"name": "colStyle",
+							"dataSource": "This.styleLabel",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"textAlign": "left"
+						}
+					],
+					"method": "ObjectMethods/TaskLists.4dm",
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick"
+					]
+				}
+			},
+			"entryOrder": [
+				"bgBoard",
+				"headerBand",
+				"appTitle",
+				"companyName",
+				"newTaskButton",
+				"assigneesButton",
+				"settingsButton",
+				"statusFilter",
+				"assigneeFilter",
+				"searchInput",
+				"refreshButton",
+				"selectedTaskTitle",
+				"boardMessage",
+				"lanePanel0",
+				"laneTitle0",
+				"laneCount0",
+				"laneList0",
+				"lanePanel1",
+				"laneTitle1",
+				"laneCount1",
+				"laneList1",
+				"lanePanel2",
+				"laneTitle2",
+				"laneCount2",
+				"laneList2",
+				"lanePanel3",
+				"laneTitle3",
+				"laneCount3",
+				"laneList3"
+			]
+		}
+	],
+	"windowTitle": "kanbanBoard"
+}

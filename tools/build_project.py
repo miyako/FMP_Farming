@@ -1,0 +1,728 @@
+#!/usr/bin/env python3
+import json, os
+ROOT = os.path.join(os.path.dirname(__file__), "..", "Project", "Sources")
+
+def w(rel, text):
+    p = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
+
+def dump(rel, obj):
+    p = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent="\t")
+        f.write("\n")
+
+def O(type_, name, **kw):
+    d = {"type": type_, "name": name}
+    d.update(kw)
+    return d
+
+def base(l, t, w, h, **kw):
+    d = {"left": l, "top": t, "width": w, "height": h}
+    d.update(kw)
+    return d
+
+def text(name, l, t, w, h, txt, cls=None, **kw):
+    d = O("text", name, **base(l, t, w, h, text=txt))
+    if cls: d["class"] = cls
+    d.update(kw)
+    return d
+
+def input_(name, l, t, w, h, ds=None, hint=None, cls=None, **kw):
+    d = O("input", name, **base(l, t, w, h))
+    if ds is not None: d["dataSource"] = ds
+    if hint: d["dataSourceTypeHint"] = hint
+    if cls: d["class"] = cls
+    d.update(kw)
+    return d
+
+def button(name, l, t, w, h, txt, method=None, action=None, cls=None, events=None, **kw):
+    d = O("button", name, **base(l, t, w, h, text=txt, style="regular"))
+    if method: d["method"] = method
+    if action: d["action"] = action
+    if cls: d["class"] = cls
+    if events: d["events"] = events
+    d.update(kw)
+    return d
+
+def rect(name, l, t, w, h, cls=None, **kw):
+    d = O("rectangle", name, **base(l, t, w, h))
+    if cls: d["class"] = cls
+    d.update(kw)
+    return d
+
+def dropdown(name, l, t, w, h, ds, hint="text", choice=None, saveAs=None, cls=None, events=None, method=None, **kw):
+    d = O("dropdown", name, **base(l, t, w, h, dataSource=ds, dataSourceTypeHint=hint))
+    if choice is not None: d["choiceList"] = choice
+    if saveAs: d["saveAs"] = saveAs
+    if cls: d["class"] = cls
+    if events: d["events"] = events
+    if method: d["method"] = method
+    d.update(kw)
+    return d
+
+def col(name, ds, width, **kw):
+    d = {"name": name, "dataSource": ds, "width": width, "minWidth": max(40, int(width*0.6)), "truncateMode": "none"}
+    d.update(kw)
+    return d
+
+def lane_listbox(i):
+    x = 20 + i*292
+    return O("listbox", f"laneList{i}", **base(x+8, 172, 276, 500,
+        listboxType="collection", dataSource=f"Form.lane{i}", currentItemSource=f"Form.lane{i}Current",
+        rowFillSource="This.fillColor", rowStrokeSource="This.strokeColor", rowHeight="64px",
+        resizingMode="legacy", showHeaders=False, scrollbarVertical="automatic", selectionMode="single",
+        verticalAlign="middle", cls="laneList")) | {"columns": [
+        col("colTitle", "This.title", 150, wordwrap="normal", rowHeightAuto=True, enterable=False, verticalAlign="middle", textAlign="left"),
+        col("colPeriod", "This.period", 96, enterable=False, verticalAlign="middle", textAlign="left"),
+        col("colAssignee", "This.assigneeName", 84, enterable=False, verticalAlign="middle", textAlign="left"),
+        col("colStyle", "This.styleLabel", 60, enterable=False, verticalAlign="middle", textAlign="left"),
+    ], "method": "ObjectMethods/TaskLists.4dm", "events": ["onSelectionChange", "onDoubleClick"]}
+
+def form(name, method, objects, entry, **kw):
+    d = {"$4d": {"version": "1.0", "kind": "form"}, "name": name, "method": method,
+         "events": ["onLoad", "onUnload"], "css": "styleSheets.css",
+         "windowSizingX": kw.pop("windowSizingX", "fixed"), "windowSizingY": kw.pop("windowSizingY", "fixed"),
+         "windowMinWidth": kw.pop("windowMinWidth", 400), "windowMinHeight": kw.pop("windowMinHeight", 300),
+         "windowMaxWidth": kw.pop("windowMaxWidth", 400), "windowMaxHeight": kw.pop("windowMaxHeight", 300),
+         "rightMargin": 0, "bottomMargin": 0,
+         "pages": [{"objects": objects, "entryOrder": entry}]}
+    d.update(kw)
+    return d
+
+# ---------------- styles ----------------
+w("Forms/styleSheets.css", """.boardBackground { fill: #F3F6FA; }
+.headerBand { fill: #FFFFFF; stroke: #D1D5DB; }
+.headerTitle { stroke: #111827; fontSize: 18px; fontWeight: bold; }
+.headerSubtitle { stroke: #6B7280; fontSize: 12px; }
+.filterLabel { stroke: #374151; fontSize: 12px; }
+.lanePanel { fill: #FFFFFF; stroke: #D1D5DB; borderRadius: 10; }
+.laneTitle { stroke: #111827; fontSize: 15px; fontWeight: bold; }
+.laneCount { stroke: #6B7280; fontSize: 12px; }
+.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; }
+.dialogBackground { fill: #FFFFFF; stroke: #D1D5DB; }
+.dialogTitle { stroke: #111827; fontSize: 18px; fontWeight: bold; }
+.fieldLabel { stroke: #374151; fontSize: 12px; }
+.statusText { stroke: #6B7280; fontSize: 12px; }
+.messageText { stroke: #B91C1C; fontSize: 12px; }
+@media (prefers-color-scheme: dark) {
+	.boardBackground { fill: #1E2430; }
+	.headerBand { fill: #263142; stroke: #3A4356; }
+	.headerTitle { stroke: #F3F4F6; }
+	.headerSubtitle { stroke: #9CA3AF; }
+	.filterLabel { stroke: #D1D5DB; }
+	.lanePanel { fill: #263142; stroke: #3A4356; }
+	.laneTitle { stroke: #F3F4F6; }
+	.laneCount { stroke: #9CA3AF; }
+	.laneList { fill: #263142; }
+	.dialogBackground { fill: #263142; stroke: #3A4356; }
+	.dialogTitle { stroke: #F3F4F6; }
+	.fieldLabel { stroke: #D1D5DB; }
+	.statusText { stroke: #9CA3AF; }
+	.messageText { stroke: #FCA5A5; }
+}
+""")
+
+# ---------------- Board ----------------
+objs = {}
+objs["bgBoard"] = rect("bgBoard", 0, 0, 1180, 720, "boardBackground", sizingX="grow", sizingY="grow")
+objs["headerBand"] = rect("headerBand", 0, 0, 1180, 64, "headerBand", sizingX="grow")
+objs["appTitle"] = text("appTitle", 24, 12, 360, 28, "農業タスク管理", "headerTitle")
+objs["companyName"] = text("companyName", 24, 40, 360, 18, "株式会社スプラッシュ", "headerSubtitle")
+objs["newTaskButton"] = button("newTaskButton", 850, 16, 130, 32, "新規タスク", "ObjectMethods/BoardButtons.4dm", events=["onClick"], cls="primaryButton")
+objs["assigneesButton"] = button("assigneesButton", 990, 16, 110, 32, "担当者", "ObjectMethods/BoardButtons.4dm", events=["onClick"])
+objs["settingsButton"] = button("settingsButton", 1110, 16, 70, 32, "設定", "ObjectMethods/BoardButtons.4dm", events=["onClick"])
+objs["statusFilter"] = dropdown("statusFilter", 24, 78, 150, 28, "Form.statusFilter", choice=["すべて", "予定", "進行中", "終了", "完了"], saveAs="value", method="ObjectMethods/BoardFilters.4dm", events=["onDataChange"], cls="formControl")
+objs["assigneeFilter"] = dropdown("assigneeFilter", 184, 78, 190, 28, "Form.assigneeFilter", hint="object", method="ObjectMethods/BoardFilters.4dm", events=["onDataChange"], cls="formControl")
+objs["searchInput"] = input_("searchInput", 384, 78, 240, 28, "Form.searchText", "text", cls="formControl", method="ObjectMethods/BoardFilters.4dm", events=["onDataChange"])
+objs["refreshButton"] = button("refreshButton", 634, 74, 90, 32, "再読込", "ObjectMethods/BoardButtons.4dm", events=["onClick"])
+objs["selectedTaskTitle"] = input_("selectedTaskTitle", 740, 80, 420, 24, "Form.selectedTaskTitle", "text", cls="statusText", enterable=False, borderStyle="none")
+objs["boardMessage"] = input_("boardMessage", 24, 110, 500, 18, "Form.boardMessage", "text", cls="statusText", enterable=False, borderStyle="none")
+for i, st in enumerate(["予定", "進行中", "終了", "完了"]):
+    x = 20 + i*292
+    objs[f"lanePanel{i}"] = rect(f"lanePanel{i}", x, 132, 284, 556, "lanePanel")
+    objs[f"laneTitle{i}"] = text(f"laneTitle{i}", x+12, 140, 200, 24, st, "laneTitle")
+    objs[f"laneCount{i}"] = input_(f"laneCount{i}", x+200, 142, 60, 20, f"Form.laneCount{i}", "integer", cls="laneCount", enterable=False, borderStyle="none", textAlign="right")
+    objs[f"laneList{i}"] = lane_listbox(i)
+dump("Forms/Board.4DForm", form("Board", "method.4dm", objs, list(objs.keys()), windowTitle="kanbanBoard", windowMinWidth=1180, windowMinHeight=720, windowMaxWidth=1180, windowMaxHeight=720))
+w("Forms/Board/method.4dm", """Case of
+	: (FORM Event.code=On Load)
+		Board_Refresh
+End case
+""")
+w("Forms/Board/ObjectMethods/BoardButtons.4dm", """Case of
+	: (FORM Event.code=On Clicked)
+		Case of
+			: (FORM Event.objectName="newTaskButton")
+				$data:=New object("isNew"; True; "taskID"; 0)
+				DIALOG("TaskEdit"; $data)
+				Board_Refresh
+			: (FORM Event.objectName="editTaskButton")
+				If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.id#Null))
+					$data:=New object("isNew"; False; "task"; Form.selectedTask)
+					DIALOG("TaskEdit"; $data)
+					Board_Refresh
+				End if
+			: (FORM Event.objectName="deleteTaskButton")
+				If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.id#Null))
+					$task:=ds.Tasks.get(Form.selectedTask.id)
+					If ($task#Null)
+						If (CONFIRM("このタスクを削除しますか？")=1)
+							$task.drop()
+							Board_Refresh
+						End if
+					End if
+				End if
+			: (FORM Event.objectName="assigneesButton")
+				DIALOG("AssigneeList"; *)
+				Board_Refresh
+			: (FORM Event.objectName="settingsButton")
+				DIALOG("Settings"; *)
+			: (FORM Event.objectName="refreshButton")
+				Board_Refresh
+		End case
+End case
+""")
+w("Forms/Board/ObjectMethods/BoardFilters.4dm", """If (FORM Event.code=On Data Change)
+	Board_Refresh
+End if
+""")
+w("Forms/Board/ObjectMethods/TaskLists.4dm", """Case of
+	: (FORM Event.code=On Selection Change)
+		Case of
+			: (FORM Event.objectName="laneList0") Form.selectedTask:=Form.lane0Current
+			: (FORM Event.objectName="laneList1") Form.selectedTask:=Form.lane1Current
+			: (FORM Event.objectName="laneList2") Form.selectedTask:=Form.lane2Current
+			: (FORM Event.objectName="laneList3") Form.selectedTask:=Form.lane3Current
+		End case
+		If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.title#Null))
+			Form.selectedTaskTitle:="選択中: "+Form.selectedTask.title
+		Else
+			Form.selectedTaskTitle:=""
+		End if
+	: (FORM Event.code=On Double Click)
+		Case of
+			: (FORM Event.objectName="laneList0") $item:=Form.lane0Current
+			: (FORM Event.objectName="laneList1") $item:=Form.lane1Current
+			: (FORM Event.objectName="laneList2") $item:=Form.lane2Current
+			: (FORM Event.objectName="laneList3") $item:=Form.lane3Current
+		End case
+		If ((Value type($item)=Is object) && ($item.id#Null))
+			$data:=New object("isNew"; False; "task"; $item)
+			DIALOG("TaskEdit"; $data)
+			Board_Refresh
+		End if
+End case
+""")
+
+# ---------------- TaskEdit ----------------
+objs = {}
+objs["bgTaskEdit"] = rect("bgTaskEdit", 0, 0, 520, 560, "dialogBackground", sizingX="grow", sizingY="grow")
+objs["title"] = text("title", 24, 20, 300, 28, "タスク編集", "dialogTitle")
+fields = [
+    ("taskNumberLabel", "taskNumber", "タスク番号", "text", False),
+    ("titleLabel", "title", "タイトル", "text", True),
+    ("statusLabel", "status", "ステータス", "status", False),
+    ("assigneeLabel", "assignee", "担当者", "assignee", False),
+    ("styleLabel", "style", "カード色", "style", False),
+    ("startDateLabel", "startDate", "開始日", "date", False),
+    ("endDateLabel", "endDate", "終了日", "date", False),
+    ("alertDaysLabel", "alertDays", "アラート日数", "integer", False),
+    ("sortOrderLabel", "sortOrder", "並び順", "integer", False),
+]
+y = 64
+for label, prop, cap, kind, req in fields:
+    objs[label] = text(label, 24, y, 140, 22, cap, "fieldLabel")
+    if kind == "status":
+        objs[prop] = dropdown(prop, 170, y-2, 320, 28, "Form."+prop, choice=["予定", "進行中", "終了", "完了"], saveAs="value", cls="formControl")
+    elif kind == "assignee":
+        objs[prop] = dropdown(prop, 170, y-2, 320, 28, "Form.assigneeFilter", hint="object", cls="formControl")
+    elif kind == "style":
+        objs[prop] = dropdown(prop, 170, y-2, 320, 28, "Form."+prop, choice=["Gray", "Blue", "Green", "Yellow", "Red", "Purple"], saveAs="value", cls="formControl")
+    elif kind == "date":
+        objs[prop] = input_(prop, 170, y-2, 160, 28, "Form."+prop, "date", cls="formControl", dateFormat="systemShort")
+    else:
+        objs[prop] = input_(prop, 170, y-2, 320, 28, "Form."+prop, "integer" if kind=="integer" else "text", cls="formControl")
+    y += 40
+objs["descLabel"] = text("descLabel", 24, y, 140, 22, "説明", "fieldLabel")
+objs["description"] = input_("description", 170, y-2, 320, 90, "Form.description", "text", cls="formControl", multiline="yes", wordwrap="normal", enterable=True)
+y += 100
+objs["message"] = input_("message", 24, y, 466, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
+y += 32
+objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"], defaultButton=True)
+objs["deleteButton"] = button("deleteButton", 300, y, 120, 32, "削除", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"])
+objs["cancelButton"] = button("cancelButton", 360, y, 120, 32, "キャンセル", action="cancel")
+dump("Forms/TaskEdit.4DForm", form("TaskEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=560, windowMaxWidth=520, windowMaxHeight=560))
+w("Forms/TaskEdit/method.4dm", """Case of
+	: (FORM Event.code=On Load)
+		TaskEdit_Load
+End case
+""")
+w("Forms/TaskEdit/ObjectMethods/TaskEditButtons.4dm", """Case of
+	: (FORM Event.code=On Clicked)
+		Case of
+			: (FORM Event.objectName="saveButton")
+				$data:=New object
+				$data.taskID:=Form.taskID
+				$data.sourceKey:=Form.sourceKey
+				$data.title:=Form.title
+				$data.status:=Form.status
+				$data.startDate:=Form.startDate
+				$data.endDate:=Form.endDate
+				$data.description:=Form.description
+				$data.sortOrder:=Form.sortOrder
+				$data.taskNumber:=Form.taskNumber
+				$data.alertDays:=Form.alertDays
+				$data.style:=Form.style
+				$data.assigneeID:=Form.assigneeID
+				$data.assignedTo:=Form.assignedTo
+				If ((Value type(Form.assigneeFilter)=Is object) && (Form.assigneeFilter.index>0))
+					$idx:=Form.assigneeFilter.index
+					If (($idx>=0) && ($idx<Count(Form.assigneeIds)))
+						$data.assigneeID:=Form.assigneeIds[$idx]
+					End if
+				End if
+				$status:=Task_Save($data)
+				If ($status.success)
+					ACCEPT
+				Else
+					Form.message:=$status.message
+				End if
+			: (FORM Event.objectName="deleteButton")
+				If ((Form.taskID#Null) && (Form.taskID>0))
+					If (CONFIRM("このタスクを削除しますか？")=1)
+						$task:=ds.Tasks.get(Form.taskID)
+						If ($task#Null)
+							$task.drop()
+							ACCEPT
+						End if
+					End if
+				End if
+		End case
+End case
+""")
+
+# ---------------- AssigneeList ----------------
+objs = {}
+objs["bgAssigneeList"] = rect("bgAssigneeList", 0, 0, 760, 560, "dialogBackground", sizingX="grow", sizingY="grow")
+objs["title"] = text("title", 24, 20, 300, 28, "担当者一覧", "dialogTitle")
+objs["newButton"] = button("newButton", 560, 16, 90, 32, "新規", "ObjectMethods/AssigneeListButtons.4dm", events=["onClick"])
+objs["editButton"] = button("editButton", 660, 16, 80, 32, "編集", "ObjectMethods/AssigneeListButtons.4dm", events=["onClick"])
+objs["deleteButton"] = button("deleteButton", 600, 56, 80, 32, "削除", "ObjectMethods/AssigneeListButtons.4dm", events=["onClick"])
+objs["closeButton"] = button("closeButton", 690, 56, 50, 32, "閉じる", action="cancel")
+objs["assigneeList"] = O("listbox", "assigneeList", **base(24, 100, 712, 420,
+    listboxType="collection", dataSource="Form.assignees", currentItemSource="Form.selectedAssignee",
+    rowFillSource="This.fillColor", rowStrokeSource="This.strokeColor", rowHeight="56px",
+    resizingMode="legacy", showHeaders=True, scrollbarVertical="automatic", selectionMode="single",
+    verticalAlign="middle", cls="laneList", method="ObjectMethods/AssigneeListButtons.4dm", events=["onDoubleClick"]))
+objs["assigneeList"]["columns"] = [
+    col("colName", "This.fullName", 160, truncateMode="none"),
+    col("colDept", "This.department", 140, truncateMode="none"),
+    col("colPhone", "This.phone", 130, truncateMode="none"),
+    col("colEmail", "This.email", 200, truncateMode="none"),
+    col("colStyle", "This.kanbanStyle", 80, truncateMode="none"),
+]
+for c in objs["assigneeList"]["columns"]:
+    c["enterable"] = False
+objs["message"] = input_("message", 24, 528, 712, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
+dump("Forms/AssigneeList.4DForm", form("AssigneeList", "method.4dm", objs, list(objs.keys()), windowMinWidth=760, windowMinHeight=560, windowMaxWidth=760, windowMaxHeight=560))
+w("Forms/AssigneeList/method.4dm", """Case of
+	: (FORM Event.code=On Load)
+		AssigneeList_Load
+End case
+""")
+w("Forms/AssigneeList/ObjectMethods/AssigneeListButtons.4dm", """Case of
+	: (FORM Event.code=On Clicked)
+		Case of
+			: (FORM Event.objectName="newButton")
+				DIALOG("AssigneeEdit"; New object("isNew"; True))
+				AssigneeList_Load
+			: (FORM Event.objectName="editButton")
+				If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
+					DIALOG("AssigneeEdit"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
+					AssigneeList_Load
+				End if
+			: (FORM Event.objectName="deleteButton")
+				If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
+					If (CONFIRM("この担当者を削除しますか？")=1)
+						$a:=ds.Assignees.get(Form.selectedAssignee.id)
+						If ($a#Null)
+							$a.drop()
+							AssigneeList_Load
+						End if
+					End if
+				End if
+	End case
+	: (FORM Event.code=On Double Click)
+		If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
+			DIALOG("AssigneeEdit"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
+			AssigneeList_Load
+		End if
+End case
+""")
+
+# ---------------- AssigneeEdit ----------------
+objs = {}
+objs["bgAssigneeEdit"] = rect("bgAssigneeEdit", 0, 0, 520, 620, "dialogBackground", sizingX="grow", sizingY="grow")
+objs["title"] = text("title", 24, 20, 300, 28, "担当者編集", "dialogTitle")
+afields = [
+    ("lastName", "姓", "text"), ("firstName", "名", "text"), ("fullName", "表示名", "text"),
+    ("department", "部署", "text"), ("phone", "電話", "text"), ("email", "メール", "text"),
+]
+y = 64
+for prop, cap, hint in afields:
+    objs[prop+"Label"] = text(prop+"Label", 24, y, 140, 22, cap, "fieldLabel")
+    objs[prop] = input_(prop, 170, y-2, 320, 28, "Form."+prop, hint, cls="formControl")
+    y += 40
+objs["styleLabel"] = text("styleLabel", 24, y, 140, 22, "カード色", "fieldLabel")
+objs["kanbanStyle"] = dropdown("kanbanStyle", 170, y-2, 320, 28, "Form.kanbanStyle", choice=["Gray", "Blue", "Green", "Yellow", "Red", "Purple"], saveAs="value", cls="formControl")
+y += 44
+objs["message"] = input_("message", 24, y, 466, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
+y += 32
+objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"], defaultButton=True)
+objs["deleteButton"] = button("deleteButton", 300, y, 120, 32, "削除", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"])
+objs["cancelButton"] = button("cancelButton", 360, y, 120, 32, "キャンセル", action="cancel")
+dump("Forms/AssigneeEdit.4DForm", form("AssigneeEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=620, windowMaxWidth=520, windowMaxHeight=620))
+w("Forms/AssigneeEdit/method.4dm", """Case of
+	: (FORM Event.code=On Load)
+		AssigneeEdit_Load
+End case
+""")
+w("Forms/AssigneeEdit/ObjectMethods/AssigneeEditButtons.4dm", """Case of
+	: (FORM Event.code=On Clicked)
+		Case of
+			: (FORM Event.objectName="saveButton")
+				$data:=New object
+				$data.assigneeID:=Form.assigneeID
+				$data.sourceKey:=Form.sourceKey
+				$data.lastName:=Form.lastName
+				$data.firstName:=Form.firstName
+				$data.fullName:=Form.fullName
+				$data.department:=Form.department
+				$data.phone:=Form.phone
+				$data.email:=Form.email
+				$data.kanbanStyle:=Form.kanbanStyle
+				$status:=Assignee_Save($data)
+				If ($status.success)
+					ACCEPT
+				Else
+					Form.message:=$status.message
+				End if
+			: (FORM Event.objectName="deleteButton")
+				If ((Form.assigneeID#Null) && (Form.assigneeID>0))
+					If (CONFIRM("この担当者を削除しますか？")=1)
+						$a:=ds.Assignees.get(Form.assigneeID)
+						If ($a#Null)
+							$a.drop()
+							ACCEPT
+						End if
+					End if
+				End if
+		End case
+End case
+""")
+
+# ---------------- Settings ----------------
+objs = {}
+objs["bgSettings"] = rect("bgSettings", 0, 0, 560, 640, "dialogBackground", sizingX="grow", sizingY="grow")
+objs["title"] = text("title", 24, 20, 300, 28, "設定", "dialogTitle")
+sfields = [
+    ("systemTitle", "システム名"), ("companyName", "会社名"), ("companyPostalCode", "郵便番号"),
+    ("companyAddress", "住所"), ("companyEmail", "メール"), ("companyPhone", "電話"),
+]
+y = 64
+for prop, cap in sfields:
+    objs[prop+"Label"] = text(prop+"Label", 24, y, 140, 22, cap, "fieldLabel")
+    objs[prop] = input_(prop, 170, y-2, 370, 28, "Form."+prop, "text", cls="formControl")
+    y += 40
+objs["kanbanConfigLabel"] = text("kanbanConfigLabel", 24, y, 140, 22, "カンバン設定(JSON)", "fieldLabel")
+objs["kanbanConfig"] = input_("kanbanConfig", 170, y-2, 370, 90, "Form.kanbanConfig", "text", cls="formControl", multiline="yes", wordwrap="normal", enterable=True)
+y += 100
+objs["message"] = input_("message", 24, y, 516, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
+y += 32
+objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/SettingsButtons.4dm", events=["onClick"], defaultButton=True)
+objs["cancelButton"] = button("cancelButton", 300, y, 120, 32, "キャンセル", action="cancel")
+dump("Forms/Settings.4DForm", form("Settings", "method.4dm", objs, list(objs.keys()), windowMinWidth=560, windowMinHeight=640, windowMaxWidth=560, windowMaxHeight=640))
+w("Forms/Settings/method.4dm", """Case of
+	: (FORM Event.code=On Load)
+		Settings_Load
+End case
+""")
+w("Forms/Settings/ObjectMethods/SettingsButtons.4dm", """If (FORM Event.code=On Clicked)
+	If (FORM Event.objectName="saveButton")
+		$data:=New object
+		$data.systemTitle:=Form.systemTitle
+		$data.companyName:=Form.companyName
+		$data.companyPostalCode:=Form.companyPostalCode
+		$data.companyAddress:=Form.companyAddress
+		$data.companyEmail:=Form.companyEmail
+		$data.companyPhone:=Form.companyPhone
+		$data.kanbanConfig:=Form.kanbanConfig
+		$status:=Settings_Save($data)
+		If ($status.success)
+			ACCEPT
+		Else
+			Form.message:=$status.message
+		End if
+	End if
+End if
+""")
+
+# ---------------- project helper/form methods ----------------
+w("Methods/Task_Save.4dm", """#DECLARE($data : Object)
+var $task : Object
+var $a : Object
+var $status : Object
+
+If ($data.title=Null) || ($data.title="")
+	return {success: False; message: "タイトルを入力してください"}
+End if
+
+If (($data.taskID#Null) && ($data.taskID>0))
+	$task:=ds.Tasks.get($data.taskID)
+	If ($task=Null)
+		return {success: False; message: "タスクが見つかりません"}
+	End if
+Else
+	$task:=ds.Tasks.new()
+	$task.sourceKey:=Generate UUID
+	$task.taskNumber:=""
+	$task.sortOrder:=Task_NextSortOrder
+End if
+
+$task.title:=$data.title
+$task.status:=$data.status
+$task.startDate:=$data.startDate
+$task.endDate:=$data.endDate
+$task.description:=$data.description
+If (($data.taskID=Null) || ($data.taskID=0))
+	$task.sortOrder:=Task_NextSortOrder
+Else
+	$task.sortOrder:=$data.sortOrder
+End if
+$task.taskNumber:=$data.taskNumber
+$task.alertDays:=$data.alertDays
+$task.kanbanStyle:=$data.style
+$task.sourceAssigneeKey:=""
+$task.assignee:=Null
+If (($data.assigneeID#Null) && ($data.assigneeID>0))
+	$a:=ds.Assignees.get($data.assigneeID)
+	If ($a#Null)
+		$task.assignee:=$a
+		$task.assigneeID:=$a.ID
+		$task.assignedTo:=$a.fullName
+		If (($task.kanbanStyle=Null) || ($task.kanbanStyle=""))
+			$task.kanbanStyle:=$a.kanbanStyle
+		End if
+	Else
+		$task.assigneeID:=0
+		$task.assignedTo:=$data.assignedTo
+	End if
+Else
+	$task.assigneeID:=0
+	$task.assignedTo:=$data.assignedTo
+End if
+
+$status:=$task.save()
+If ($status.success)
+	return {success: True; id: $task.ID}
+Else
+	return {success: False; message: "保存に失敗しました ("+String($status.status)+")"}
+End if
+""")
+w("Methods/Task_NextSortOrder.4dm", """#DECLARE()
+var $sel : 4D.EntitySelection
+var $max : Integer
+var $t : Object
+
+$max:=0
+$sel:=ds.Tasks.all()
+For each ($t; $sel)
+	If (($t.sortOrder#Null) && ($t.sortOrder>$max))
+		$max:=$t.sortOrder
+	End if
+End for
+return $max+1
+""")
+w("Methods/TaskEdit_Load.4dm", """If ((Value type(Form.assigneeFilter)=Is object) && (Form.assigneeFilter.index#Null))
+End if
+Form.assigneeValues:=New collection()
+Form.assigneeIds:=New collection(0)
+$sel:=ds.Assignees.all().orderBy("fullName asc")
+For each ($a; $sel)
+	Form.assigneeValues.push($a.fullName)
+	Form.assigneeIds.push($a.ID)
+End for
+If (Value type(Form.assigneeFilter)#Is object)
+	Form.assigneeFilter:=New object
+End if
+Form.assigneeFilter.values:=Form.assigneeValues
+Form.assigneeFilter.saveAs:=Form.assigneeValues
+Form.assigneeFilter.index:=0
+
+If ((Value type(Form.task)=Is object) && (Form.task.id#Null))
+	Form.taskID:=Form.task.id
+	Form.sourceKey:=Form.task.sourceKey
+	Form.title:=Form.task.title
+	Form.status:=Form.task.status
+	Form.startDate:=Form.task.startDate
+	Form.endDate:=Form.task.endDate
+	Form.description:=Form.task.description
+	Form.sortOrder:=Form.task.sortOrder
+	Form.taskNumber:=Form.task.taskNumber
+	Form.alertDays:=Form.task.alertDays
+	Form.style:=Form.task.kanbanStyle
+	Form.assigneeID:=Form.task.assigneeID
+	Form.assignedTo:=Form.task.assignedTo
+	For ($i; 0; Count(Form.assigneeIds)-1)
+		If (Form.assigneeIds[$i]=Form.assigneeID)
+			Form.assigneeFilter.index:=$i
+		End if
+	End for
+Else
+	Form.taskID:=0
+	Form.sourceKey:=""
+	Form.title:=""
+	Form.status:="予定"
+	Form.startDate:=Null
+	Form.endDate:=Null
+	Form.description:=""
+	Form.sortOrder:=0
+	Form.taskNumber:=""
+	Form.alertDays:=0
+	Form.style:="Gray"
+	Form.assigneeID:=0
+	Form.assignedTo:=""
+	Form.assigneeFilter.index:=0
+End if
+Form.message:=""
+""")
+w("Methods/AssigneeList_Load.4dm", """Form.assignees:=New collection()
+$sel:=ds.Assignees.all().orderBy("fullName asc")
+For each ($a; $sel)
+	$item:=New object
+	$item.id:=$a.ID
+	$item.sourceKey:=$a.sourceKey
+	$item.lastName:=$a.lastName
+	$item.firstName:=$a.firstName
+	$item.fullName:=$a.fullName
+	$item.department:=$a.department
+	$item.phone:=$a.phone
+	$item.email:=$a.email
+	$item.kanbanStyle:=$a.kanbanStyle
+	$item.fillColor:=Board_CardFill($a.kanbanStyle)
+	$item.strokeColor:=Board_CardStroke($a.kanbanStyle)
+	Form.assignees.push($item)
+End for
+Form.selectedAssignee:=Null
+Form.message:=""
+""")
+w("Methods/AssigneeEdit_Load.4dm", """If ((Value type(Form.assignee)=Is object) && (Form.assignee.id#Null))
+	Form.assigneeID:=Form.assignee.id
+	Form.sourceKey:=Form.assignee.sourceKey
+	Form.lastName:=Form.assignee.lastName
+	Form.firstName:=Form.assignee.firstName
+	Form.fullName:=Form.assignee.fullName
+	Form.department:=Form.assignee.department
+	Form.phone:=Form.assignee.phone
+	Form.email:=Form.assignee.email
+	Form.kanbanStyle:=Form.assignee.kanbanStyle
+Else
+	Form.assigneeID:=0
+	Form.sourceKey:=""
+	Form.lastName:=""
+	Form.firstName:=""
+	Form.fullName:=""
+	Form.department:=""
+	Form.phone:=""
+	Form.email:=""
+	Form.kanbanStyle:="Gray"
+End if
+Form.message:=""
+""")
+w("Methods/Assignee_Save.4dm", """#DECLARE($data : Object)
+var $a : Object
+var $status : Object
+
+If ($data.fullName=Null) || ($data.fullName="")
+	$data.fullName:=($data.lastName#Null ? $data.lastName : "")+" "+($data.firstName#Null ? $data.firstName : "")
+	$data.fullName:=String replace string($data.fullName; "  "; " ")
+End if
+If ($data.fullName="")
+	return {success: False; message: "名前を入力してください"}
+End if
+
+If (($data.assigneeID#Null) && ($data.assigneeID>0))
+	$a:=ds.Assignees.get($data.assigneeID)
+	If ($a=Null)
+		return {success: False; message: "担当者が見つかりません"}
+	End if
+Else
+	$a:=ds.Assignees.new()
+	$a.sourceKey:=Generate UUID
+End if
+$a.lastName:=$data.lastName
+$a.firstName:=$data.firstName
+$a.fullName:=$data.fullName
+$a.department:=$data.department
+$a.phone:=$data.phone
+$a.email:=$data.email
+$a.kanbanStyle:=$data.kanbanStyle
+$status:=$a.save()
+If ($status.success)
+	return {success: True; id: $a.ID}
+Else
+	return {success: False; message: "保存に失敗しました"}
+End if
+""")
+w("Methods/Settings_Load.4dm", """Form.systemTitle:=""
+Form.companyName:=""
+Form.companyPostalCode:=""
+Form.companyAddress:=""
+Form.companyEmail:=""
+Form.companyPhone:=""
+Form.kanbanConfig:=""
+Form.message:=""
+$sel:=ds.SystemSettings.all()
+If ($sel.length>0)
+	$s:=$sel[0]
+	Form.systemTitle:=$s.systemTitle
+	Form.companyName:=$s.companyName
+	Form.companyPostalCode:=$s.companyPostalCode
+	Form.companyAddress:=$s.companyAddress
+	Form.companyEmail:=$s.companyEmail
+	Form.companyPhone:=$s.companyPhone
+	Form.kanbanConfig:=$s.kanbanConfig
+End if
+""")
+w("Methods/Settings_Save.4dm", """#DECLARE($data : Object)
+var $sel : 4D.EntitySelection
+var $s : Object
+var $status : Object
+
+$sel:=ds.SystemSettings.all()
+If ($sel.length=0)
+	$s:=ds.SystemSettings.new()
+	$s.sourceKey:=Generate UUID
+Else
+	$s:=$sel[0]
+End if
+$s.systemTitle:=$data.systemTitle
+$s.companyName:=$data.companyName
+$s.companyPostalCode:=$data.companyPostalCode
+$s.companyAddress:=$data.companyAddress
+$s.companyEmail:=$data.companyEmail
+$s.companyPhone:=$data.companyPhone
+$s.kanbanConfig:=$data.kanbanConfig
+$status:=$s.save()
+If ($status.success)
+	return {success: True}
+Else
+	return {success: False; message: "保存に失敗しました"}
+End if
+""")
+
+print("generated")

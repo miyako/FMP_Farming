@@ -1,0 +1,349 @@
+{
+	"$4d": {
+		"version": "1.0",
+		"kind": "form"
+	},
+	"name": "TaskEdit",
+	"method": "method.4dm",
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"css": "styleSheets.css",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 520,
+	"windowMinHeight": 560,
+	"windowMaxWidth": 520,
+	"windowMaxHeight": 560,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"pages": [
+		{
+			"objects": {
+				"bgTaskEdit": {
+					"type": "rectangle",
+					"name": "bgTaskEdit",
+					"left": 0,
+					"top": 0,
+					"width": 520,
+					"height": 560,
+					"class": "dialogBackground",
+					"sizingX": "grow",
+					"sizingY": "grow"
+				},
+				"title": {
+					"type": "input",
+					"name": "title",
+					"left": 170,
+					"top": 102,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.title",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"taskNumberLabel": {
+					"type": "text",
+					"name": "taskNumberLabel",
+					"left": 24,
+					"top": 64,
+					"width": 140,
+					"height": 22,
+					"text": "タスク番号",
+					"class": "fieldLabel"
+				},
+				"taskNumber": {
+					"type": "input",
+					"name": "taskNumber",
+					"left": 170,
+					"top": 62,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.taskNumber",
+					"dataSourceTypeHint": "text",
+					"class": "formControl"
+				},
+				"titleLabel": {
+					"type": "text",
+					"name": "titleLabel",
+					"left": 24,
+					"top": 104,
+					"width": 140,
+					"height": 22,
+					"text": "タイトル",
+					"class": "fieldLabel"
+				},
+				"statusLabel": {
+					"type": "text",
+					"name": "statusLabel",
+					"left": 24,
+					"top": 144,
+					"width": 140,
+					"height": 22,
+					"text": "ステータス",
+					"class": "fieldLabel"
+				},
+				"status": {
+					"type": "dropdown",
+					"name": "status",
+					"left": 170,
+					"top": 142,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"予定",
+						"進行中",
+						"終了",
+						"完了"
+					],
+					"saveAs": "value",
+					"class": "formControl"
+				},
+				"assigneeLabel": {
+					"type": "text",
+					"name": "assigneeLabel",
+					"left": 24,
+					"top": 184,
+					"width": 140,
+					"height": 22,
+					"text": "担当者",
+					"class": "fieldLabel"
+				},
+				"assignee": {
+					"type": "dropdown",
+					"name": "assignee",
+					"left": 170,
+					"top": 182,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.assigneeFilter",
+					"dataSourceTypeHint": "object",
+					"class": "formControl"
+				},
+				"styleLabel": {
+					"type": "text",
+					"name": "styleLabel",
+					"left": 24,
+					"top": 224,
+					"width": 140,
+					"height": 22,
+					"text": "カード色",
+					"class": "fieldLabel"
+				},
+				"style": {
+					"type": "dropdown",
+					"name": "style",
+					"left": 170,
+					"top": 222,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.style",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"Gray",
+						"Blue",
+						"Green",
+						"Yellow",
+						"Red",
+						"Purple"
+					],
+					"saveAs": "value",
+					"class": "formControl"
+				},
+				"startDateLabel": {
+					"type": "text",
+					"name": "startDateLabel",
+					"left": 24,
+					"top": 264,
+					"width": 140,
+					"height": 22,
+					"text": "開始日",
+					"class": "fieldLabel"
+				},
+				"startDate": {
+					"type": "input",
+					"name": "startDate",
+					"left": 170,
+					"top": 262,
+					"width": 160,
+					"height": 28,
+					"dataSource": "Form.startDate",
+					"dataSourceTypeHint": "date",
+					"class": "formControl",
+					"dateFormat": "systemShort"
+				},
+				"endDateLabel": {
+					"type": "text",
+					"name": "endDateLabel",
+					"left": 24,
+					"top": 304,
+					"width": 140,
+					"height": 22,
+					"text": "終了日",
+					"class": "fieldLabel"
+				},
+				"endDate": {
+					"type": "input",
+					"name": "endDate",
+					"left": 170,
+					"top": 302,
+					"width": 160,
+					"height": 28,
+					"dataSource": "Form.endDate",
+					"dataSourceTypeHint": "date",
+					"class": "formControl",
+					"dateFormat": "systemShort"
+				},
+				"alertDaysLabel": {
+					"type": "text",
+					"name": "alertDaysLabel",
+					"left": 24,
+					"top": 344,
+					"width": 140,
+					"height": 22,
+					"text": "アラート日数",
+					"class": "fieldLabel"
+				},
+				"alertDays": {
+					"type": "input",
+					"name": "alertDays",
+					"left": 170,
+					"top": 342,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.alertDays",
+					"dataSourceTypeHint": "integer",
+					"class": "formControl"
+				},
+				"sortOrderLabel": {
+					"type": "text",
+					"name": "sortOrderLabel",
+					"left": 24,
+					"top": 384,
+					"width": 140,
+					"height": 22,
+					"text": "並び順",
+					"class": "fieldLabel"
+				},
+				"sortOrder": {
+					"type": "input",
+					"name": "sortOrder",
+					"left": 170,
+					"top": 382,
+					"width": 320,
+					"height": 28,
+					"dataSource": "Form.sortOrder",
+					"dataSourceTypeHint": "integer",
+					"class": "formControl"
+				},
+				"descLabel": {
+					"type": "text",
+					"name": "descLabel",
+					"left": 24,
+					"top": 424,
+					"width": 140,
+					"height": 22,
+					"text": "説明",
+					"class": "fieldLabel"
+				},
+				"description": {
+					"type": "input",
+					"name": "description",
+					"left": 170,
+					"top": 422,
+					"width": 320,
+					"height": 90,
+					"dataSource": "Form.description",
+					"dataSourceTypeHint": "text",
+					"class": "formControl",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"enterable": true
+				},
+				"message": {
+					"type": "input",
+					"name": "message",
+					"left": 24,
+					"top": 524,
+					"width": 466,
+					"height": 22,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"class": "messageText",
+					"enterable": false,
+					"borderStyle": "none"
+				},
+				"saveButton": {
+					"type": "button",
+					"name": "saveButton",
+					"left": 170,
+					"top": 556,
+					"width": 120,
+					"height": 32,
+					"text": "保存",
+					"style": "regular",
+					"method": "ObjectMethods/TaskEditButtons.4dm",
+					"events": [
+						"onClick"
+					],
+					"defaultButton": true
+				},
+				"deleteButton": {
+					"type": "button",
+					"name": "deleteButton",
+					"left": 300,
+					"top": 556,
+					"width": 120,
+					"height": 32,
+					"text": "削除",
+					"style": "regular",
+					"method": "ObjectMethods/TaskEditButtons.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"cancelButton": {
+					"type": "button",
+					"name": "cancelButton",
+					"left": 360,
+					"top": 556,
+					"width": 120,
+					"height": 32,
+					"text": "キャンセル",
+					"style": "regular",
+					"action": "cancel"
+				}
+			},
+			"entryOrder": [
+				"bgTaskEdit",
+				"title",
+				"taskNumberLabel",
+				"taskNumber",
+				"titleLabel",
+				"statusLabel",
+				"status",
+				"assigneeLabel",
+				"assignee",
+				"styleLabel",
+				"style",
+				"startDateLabel",
+				"startDate",
+				"endDateLabel",
+				"endDate",
+				"alertDaysLabel",
+				"alertDays",
+				"sortOrderLabel",
+				"sortOrder",
+				"descLabel",
+				"description",
+				"message",
+				"saveButton",
+				"deleteButton",
+				"cancelButton"
+			]
+		}
+	]
+}
