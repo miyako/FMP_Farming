@@ -1,3 +1,5 @@
+var $data : Object
+var $task : Variant
 Case of
 	: (FORM Event.code=On Clicked)
 		Case of
@@ -15,7 +17,8 @@ Case of
 				If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.id#Null))
 					$task:=ds.Tasks.get(Form.selectedTask.id)
 					If ($task#Null)
-						If (CONFIRM("このタスクを削除しますか？")=1)
+						CONFIRM("このタスクを削除しますか？")
+						If (OK=1)
 							$task.drop()
 							Board_Refresh
 						End if

@@ -1,8 +1,77 @@
 #!/usr/bin/env python3
-import json, os
+import json, os, re
 ROOT = os.path.join(os.path.dirname(__file__), "..", "Project", "Sources")
 
+RETURN_TYPES = {
+    "Methods/Task_Save.4dm": "Object",
+    "Methods/Task_NextSortOrder.4dm": "Integer",
+    "Methods/Assignee_Save.4dm": "Object",
+    "Methods/Settings_Save.4dm": "Object",
+    "Methods/Assignee_Delete.4dm": "Object",
+    "Methods/Task_Move.4dm": "Object",
+}
+
+def _var_type(rel, name):
+    n = name.lower()
+    if n in {"$i", "$idx", "$laneidx", "$taskid", "$aid", "$max", "$cleared", "$row", "$pos", "$count"}:
+        return "Integer"
+    if n in {"$ok", "$match", "$success", "$made", "$exists", "$found"}:
+        return "Boolean"
+    if n in {"$txt", "$key", "$q", "$title", "$message"}:
+        return "Text"
+    if n == "$sel" or n.endswith("sel"):
+        return "4D.EntitySelection"
+    if n in {"$file", "$dbg"}:
+        return "4D.File"
+    if n in {"$data", "$status", "$item", "$event", "$map", "$seed"}:
+        return "Object"
+    return "Variant"
+
+def fix_4dm(rel, text):
+    is_method = rel.startswith("Methods/")
+    lines = text.split("\n")
+    decl_idx = next((i for i, l in enumerate(lines) if l.startswith("#DECLARE")), None)
+    declared = set()
+    if decl_idx is not None:
+        head = lines[decl_idx].split("->")[0]
+        for m in re.finditer(r"\$[A-Za-z_][A-Za-z0-9_]*", head):
+            declared.add(m.group(0).lower())
+        for m in re.finditer(r"->\s*\$([A-Za-z_][A-Za-z0-9_]*)", lines[decl_idx]):
+            declared.add("$" + m.group(1).lower())
+    for m in re.finditer(r"(?m)^\s*var\s+([^\n]+)", text):
+        for part in m.group(1).split(";"):
+            name = part.split(":")[0].strip()
+            if name.startswith("$") or name.startswith("<>"):
+                declared.add(name.lower())
+    array_vars = set()
+    for m in re.finditer(r"ARRAY\s+[A-Z][A-Z ]*?\(\s*\$([A-Za-z_][A-Za-z0-9_]*)", text):
+        array_vars.add("$" + m.group(1).lower())
+    for m in re.finditer(r"Size of array\(\s*\$([A-Za-z_][A-Za-z0-9_]*)", text):
+        array_vars.add("$" + m.group(1).lower())
+    for m in re.finditer(r"\$([A-Za-z_][A-Za-z0-9_]*)\s*\{", text):
+        array_vars.add("$" + m.group(1).lower())
+    used = {m.group(0) for m in re.finditer(r"\$[A-Za-z_][A-Za-z0-9_]*", text)}
+    used = {u for u in used if not re.fullmatch(r"\$[0-9]+", u)}
+    missing = sorted((u for u in used if u.lower() not in declared and u.lower() not in array_vars), key=str.lower)
+    if is_method and re.search(r"\bRETURN\s*\(", text):
+        rtype = RETURN_TYPES.get(rel, "Variant")
+        if decl_idx is not None and "->" not in lines[decl_idx]:
+            lines[decl_idx] = lines[decl_idx].rstrip() + f"->$result : {rtype}"
+            declared.add("$result")
+        text = "\n".join(lines)
+        text = re.sub(r"\bRETURN\s*\(", "return (", text)
+    if missing:
+        decls = [f"var {u} : {_var_type(rel, u)}" for u in missing]
+        lines = text.split("\n")
+        decl_positions = [i for i, l in enumerate(lines) if l.startswith("#DECLARE")]
+        ins = decl_positions[-1] + 1 if decl_positions else 0
+        lines[ins:ins] = decls
+        text = "\n".join(lines)
+    return text
+
 def w(rel, text):
+    if rel.endswith(".4dm"):
+        text = fix_4dm(rel, text)
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:
@@ -84,7 +153,7 @@ def lane_listbox(i):
 
 def form(name, method, objects, entry, **kw):
     d = {"$4d": {"version": "1.0", "kind": "form"}, "name": name, "method": method,
-         "events": ["onLoad", "onUnload"], "css": "styleSheets.css",
+         "events": ["onLoad", "onUnload"],
          "windowSizingX": kw.pop("windowSizingX", "fixed"), "windowSizingY": kw.pop("windowSizingY", "fixed"),
          "windowMinWidth": kw.pop("windowMinWidth", 400), "windowMinHeight": kw.pop("windowMinHeight", 300),
          "windowMaxWidth": kw.pop("windowMaxWidth", 400), "windowMaxHeight": kw.pop("windowMaxHeight", 300),
@@ -94,7 +163,7 @@ def form(name, method, objects, entry, **kw):
     return d
 
 # ---------------- styles ----------------
-w("Forms/styleSheets.css", """.boardBackground { fill: #F3F6FA; }
+w("styleSheets.css", """.boardBackground { fill: #F3F6FA; }
 .headerBand { fill: #FFFFFF; stroke: #D1D5DB; }
 .headerTitle { stroke: #111827; fontSize: 18px; fontWeight: bold; }
 .headerSubtitle { stroke: #6B7280; fontSize: 12px; }
@@ -103,11 +172,14 @@ w("Forms/styleSheets.css", """.boardBackground { fill: #F3F6FA; }
 .laneTitle { stroke: #111827; fontSize: 15px; fontWeight: bold; }
 .laneCount { stroke: #6B7280; fontSize: 12px; }
 .laneList { fill: #FFFFFF; alternateFill: automaticAlternate; }
+listbox.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; }
 .dialogBackground { fill: #FFFFFF; stroke: #D1D5DB; }
 .dialogTitle { stroke: #111827; fontSize: 18px; fontWeight: bold; }
 .fieldLabel { stroke: #374151; fontSize: 12px; }
 .statusText { stroke: #6B7280; fontSize: 12px; }
 .messageText { stroke: #B91C1C; fontSize: 12px; }
+.refColorScheme { fill: #F3F6FA; visibility: hidden; }
+rectangle.refColorScheme { fill: #F3F6FA; visibility: hidden; }
 @media (prefers-color-scheme: dark) {
 	.boardBackground { fill: #1E2430; }
 	.headerBand { fill: #263142; stroke: #3A4356; }
@@ -118,11 +190,14 @@ w("Forms/styleSheets.css", """.boardBackground { fill: #F3F6FA; }
 	.laneTitle { stroke: #F3F4F6; }
 	.laneCount { stroke: #9CA3AF; }
 	.laneList { fill: #263142; }
+	listbox.laneList { fill: #263142; }
 	.dialogBackground { fill: #263142; stroke: #3A4356; }
 	.dialogTitle { stroke: #F3F4F6; }
 	.fieldLabel { stroke: #D1D5DB; }
 	.statusText { stroke: #9CA3AF; }
 	.messageText { stroke: #FCA5A5; }
+	.refColorScheme { fill: #1E2430; visibility: hidden; }
+	rectangle.refColorScheme { fill: #1E2430; visibility: hidden; }
 }
 """)
 
@@ -147,6 +222,7 @@ for i, st in enumerate(["予定", "進行中", "終了", "完了"]):
     objs[f"laneTitle{i}"] = text(f"laneTitle{i}", x+12, 140, 200, 24, st, "laneTitle")
     objs[f"laneCount{i}"] = input_(f"laneCount{i}", x+200, 142, 60, 20, f"Form.laneCount{i}", "integer", cls="laneCount", enterable=False, borderStyle="none", textAlign="right")
     objs[f"laneList{i}"] = lane_listbox(i)
+objs["refColorScheme"] = rect("refColorScheme", 0, 0, 1, 1, "refColorScheme", visibility="hidden", stroke="transparent")
 dump("Forms/Board/form.4DForm", form("Board", "method.4dm", objs, list(objs.keys()), windowTitle="kanbanBoard", windowMinWidth=1180, windowMinHeight=720, windowMaxWidth=1180, windowMaxHeight=720))
 w("Forms/Board/method.4dm", """Case of
 	: (FORM Event.code=On Load)
@@ -170,7 +246,8 @@ w("Forms/Board/ObjectMethods/BoardButtons.4dm", """Case of
 				If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.id#Null))
 					$task:=ds.Tasks.get(Form.selectedTask.id)
 					If ($task#Null)
-						If (CONFIRM("このタスクを削除しますか？")=1)
+						CONFIRM("このタスクを削除しますか？")
+						If (OK=1)
 							$task.drop()
 							Board_Refresh
 						End if
@@ -207,7 +284,7 @@ w("Forms/Board/ObjectMethods/TaskLists.4dm", """Case of
 		Else
 			Form.selectedTaskTitle:=""
 		End if
-	: (FORM Event.code=On Double Click)
+	: (FORM Event.code=On Double Clicked)
 		Case of
 			: (FORM Event.objectName="laneList0")
 				$item:=Form.lane0Current
@@ -374,7 +451,8 @@ w("Forms/TaskEdit/ObjectMethods/TaskEditButtons.4dm", """Case of
 				End if
 			: (FORM Event.objectName="deleteButton")
 				If ((Form.taskID#Null) && (Form.taskID>0))
-					If (CONFIRM("このタスクを削除しますか？")=1)
+					CONFIRM("このタスクを削除しますか？")
+					If (OK=1)
 						$task:=ds.Tasks.get(Form.taskID)
 						If ($task#Null)
 							$task.drop()
@@ -409,6 +487,7 @@ objs["assigneeList"]["columns"] = [
 for c in objs["assigneeList"]["columns"]:
     c["enterable"] = False
 objs["message"] = input_("message", 24, 528, 712, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
+objs["refColorScheme"] = rect("refColorScheme", 0, 0, 1, 1, "refColorScheme", visibility="hidden", stroke="transparent")
 dump("Forms/AssigneeList/form.4DForm", form("AssigneeList", "method.4dm", objs, list(objs.keys()), windowMinWidth=760, windowMinHeight=560, windowMaxWidth=760, windowMaxHeight=560))
 w("Forms/AssigneeList/method.4dm", """Case of
 	: (FORM Event.code=On Load)
@@ -428,7 +507,8 @@ w("Forms/AssigneeList/ObjectMethods/AssigneeListButtons.4dm", """Case of
 				End if
 			: (FORM Event.objectName="deleteButton")
 				If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
-					If (CONFIRM("この担当者を削除しますか？")=1)
+					CONFIRM("この担当者を削除しますか？")
+					If (OK=1)
 						$status:=Assignee_Delete(Form.selectedAssignee.id)
 						If ($status.success)
 							AssigneeList_Load
@@ -438,7 +518,7 @@ w("Forms/AssigneeList/ObjectMethods/AssigneeListButtons.4dm", """Case of
 					End if
 				End if
 	End case
-	: (FORM Event.code=On Double Click)
+	: (FORM Event.code=On Double Clicked)
 		If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
 			DIALOG("AssigneeEdit"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
 			AssigneeList_Load
@@ -495,7 +575,8 @@ w("Forms/AssigneeEdit/ObjectMethods/AssigneeEditButtons.4dm", """Case of
 				End if
 			: (FORM Event.objectName="deleteButton")
 				If ((Form.assigneeID#Null) && (Form.assigneeID>0))
-					If (CONFIRM("この担当者を削除しますか？")=1)
+					CONFIRM("この担当者を削除しますか？")
+					If (OK=1)
 						$status:=Assignee_Delete(Form.assigneeID)
 						If ($status.success)
 							ACCEPT
@@ -681,7 +762,12 @@ Else
 End if
 Form.message:=""
 """)
-w("Methods/AssigneeList_Load.4dm", """Form.assignees:=New collection()
+w("Methods/AssigneeList_Load.4dm", """var $fg : Integer
+var $bg : Integer
+var $dark : Boolean
+OBJECT GET RGB COLORS(*; "refColorScheme"; $fg; $bg)
+$dark:=($bg<8421504)
+Form.assignees:=New collection()
 $sel:=ds.Assignees.all().orderBy("fullName asc")
 For each ($a; $sel)
 	$item:=New object
@@ -694,8 +780,8 @@ For each ($a; $sel)
 	$item.phone:=$a.phone
 	$item.email:=$a.email
 	$item.kanbanStyle:=$a.kanbanStyle
-	$item.fillColor:=Board_CardFill($a.kanbanStyle)
-	$item.strokeColor:=Board_CardStroke($a.kanbanStyle)
+	$item.fillColor:=Board_CardFill($a.kanbanStyle; $dark)
+	$item.strokeColor:=Board_CardStroke($a.kanbanStyle; $dark)
 	Form.assignees.push($item)
 End for each
 Form.selectedAssignee:=Null

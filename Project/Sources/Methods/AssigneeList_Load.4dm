@@ -1,3 +1,11 @@
+var $a : Variant
+var $item : Object
+var $sel : 4D.EntitySelection
+var $fg : Integer
+var $bg : Integer
+var $dark : Boolean
+OBJECT GET RGB COLORS(*; "refColorScheme"; $fg; $bg)
+$dark:=($bg<8421504)
 Form.assignees:=New collection()
 $sel:=ds.Assignees.all().orderBy("fullName asc")
 For each ($a; $sel)
@@ -11,8 +19,8 @@ For each ($a; $sel)
 	$item.phone:=$a.phone
 	$item.email:=$a.email
 	$item.kanbanStyle:=$a.kanbanStyle
-	$item.fillColor:=Board_CardFill($a.kanbanStyle)
-	$item.strokeColor:=Board_CardStroke($a.kanbanStyle)
+	$item.fillColor:=Board_CardFill($a.kanbanStyle; $dark)
+	$item.strokeColor:=Board_CardStroke($a.kanbanStyle; $dark)
 	Form.assignees.push($item)
 End for each
 Form.selectedAssignee:=Null

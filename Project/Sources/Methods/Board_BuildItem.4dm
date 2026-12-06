@@ -1,8 +1,9 @@
-#DECLARE($task : Object)
+#DECLARE($task : Object)->$result : Object
 var $item : Object
 var $style : Text
 var $assignee : Object
 var $period : Text
+var $dark : Boolean
 
 $item:=New object
 $item.id:=$task.ID
@@ -36,8 +37,9 @@ If (($style=Null) || ($style=""))
 End if
 $item.kanbanStyle:=$style
 $item.styleLabel:=$style
-$item.fillColor:=$style="" ? Board_RGB(221;221;221) : Board_CardFill($style)
-$item.strokeColor:=$style="" ? Board_RGB(208;208;208) : Board_CardStroke($style)
+$dark:=((Form#Null) && (Value type(Form.darkMode)=Is boolean) && Form.darkMode)
+$item.fillColor:=$style="" ? (($dark) ? Board_RGB(42;42;42) : Board_RGB(221;221;221)) : Board_CardFill($style; $dark)
+$item.strokeColor:=$style="" ? (($dark) ? Board_RGB(74;74;74) : Board_RGB(208;208;208)) : Board_CardStroke($style; $dark)
 
 If ($task.startDate#Null)
 	If ($task.endDate#Null)
@@ -63,4 +65,4 @@ If ($task.alertDays#Null)
 Else
 	$item.alertLabel:=""
 End if
-RETURN($item)
+return ($item)

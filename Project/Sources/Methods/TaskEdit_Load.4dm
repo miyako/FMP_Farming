@@ -1,3 +1,6 @@
+var $a : Variant
+var $i : Integer
+var $sel : 4D.EntitySelection
 Form.assigneeValues:=New collection("担当者なし")
 Form.assigneeIds:=New collection(0)
 $sel:=ds.Assignees.all().orderBy("fullName asc")

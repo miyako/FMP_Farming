@@ -1,16 +1,16 @@
-#DECLARE($data : Object)
+#DECLARE($data : Object)->$result : Object
 var $task : Object
 var $a : Object
 var $status : Object
 
 If ($data.title=Null) || ($data.title="")
-	RETURN({success: False; message: "タイトルを入力してください"})
+	return ({success: False; message: "タイトルを入力してください"})
 End if
 
 If (($data.taskID#Null) && ($data.taskID>0))
 	$task:=ds.Tasks.get($data.taskID)
 	If ($task=Null)
-		RETURN({success: False; message: "タスクが見つかりません"})
+		return ({success: False; message: "タスクが見つかりません"})
 	End if
 Else
 	$task:=ds.Tasks.new()
@@ -54,7 +54,7 @@ End if
 
 $status:=$task.save()
 If ($status.success)
-	RETURN({success: True; id: $task.ID})
+	return ({success: True; id: $task.ID})
 Else
-	RETURN({success: False; message: "保存に失敗しました ("+String($status.status)+")"})
+	return ({success: False; message: "保存に失敗しました ("+String($status.status)+")"})
 End if

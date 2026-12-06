@@ -1,3 +1,5 @@
+var $s : Variant
+var $sel : 4D.EntitySelection
 Form.systemTitle:=""
 Form.companyName:=""
 Form.companyPostalCode:=""

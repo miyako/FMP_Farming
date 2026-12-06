@@ -1,3 +1,5 @@
+var $data : Object
+var $status : Object
 Case of
 	: (FORM Event.code=On Clicked)
 		Case of
@@ -20,7 +22,8 @@ Case of
 				End if
 			: (FORM Event.objectName="deleteButton")
 				If ((Form.assigneeID#Null) && (Form.assigneeID>0))
-					If (CONFIRM("この担当者を削除しますか？")=1)
+					CONFIRM("この担当者を削除しますか？")
+					If (OK=1)
 						$status:=Assignee_Delete(Form.assigneeID)
 						If ($status.success)
 							ACCEPT

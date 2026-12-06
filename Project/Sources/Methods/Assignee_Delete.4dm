@@ -1,4 +1,4 @@
-#DECLARE($assigneeID : Integer)
+#DECLARE($assigneeID : Integer)->$result : Object
 var $a : Variant
 var $sel : 4D.EntitySelection
 var $t : Object
@@ -7,7 +7,7 @@ var $cleared : Integer
 
 $a:=ds.Assignees.get($assigneeID)
 If ($a=Null)
-	RETURN({success: False; message: "担当者が見つかりません"})
+	return ({success: False; message: "担当者が見つかりません"})
 End if
 
 $cleared:=0
@@ -18,7 +18,7 @@ For each ($t; $sel)
 		$t.assignee:=Null
 		$st:=$t.save()
 		If (Not($st.success))
-			RETURN({success: False; message: "タスクの更新に失敗しました"})
+			return ({success: False; message: "タスクの更新に失敗しました"})
 		End if
 		$cleared:=$cleared+1
 	End if
@@ -26,7 +26,7 @@ End for each
 
 $st:=$a.drop()
 If ($st.success)
-	RETURN({success: True; clearedTasks: $cleared})
+	return ({success: True; clearedTasks: $cleared})
 Else
-	RETURN({success: False; message: "削除に失敗しました"})
+	return ({success: False; message: "削除に失敗しました"})
 End if

@@ -1,4 +1,4 @@
-#DECLARE($data : Object)
+#DECLARE($data : Object)->$result : Object
 var $sel : 4D.EntitySelection
 var $s : Object
 var $status : Object
@@ -19,7 +19,7 @@ $s.companyPhone:=$data.companyPhone
 $s.kanbanConfig:=$data.kanbanConfig
 $status:=$s.save()
 If ($status.success)
-	RETURN({success: True})
+	return ({success: True})
 Else
-	RETURN({success: False; message: "保存に失敗しました"})
+	return ({success: False; message: "保存に失敗しました"})
 End if

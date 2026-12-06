@@ -1,16 +1,16 @@
-#DECLARE($v : Variant)
+#DECLARE($v : Variant)->$result : Variant
 var $t : Integer
 If ($v=Null)
-	RETURN(Null)
+	return (Null)
 End if
 $t:=Value type($v)
 If ($t=Is date)
-	RETURN($v)
+	return ($v)
 End if
 If ($t=Is text)
 	If ($v="")
-		RETURN(Null)
+		return (Null)
 	End if
-	RETURN(Date($v))
+	return (Date($v))
 End if
-RETURN(Null)
+return (Null)

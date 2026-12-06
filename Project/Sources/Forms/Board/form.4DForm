@@ -9,7 +9,6 @@
 		"onLoad",
 		"onUnload"
 	],
-	"css": "styleSheets.css",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 1180,
@@ -625,6 +624,17 @@
 						"onDragOver",
 						"onDrop"
 					]
+				},
+				"refColorScheme": {
+					"type": "rectangle",
+					"name": "refColorScheme",
+					"left": 0,
+					"top": 0,
+					"width": 1,
+					"height": 1,
+					"class": "refColorScheme",
+					"visibility": "hidden",
+					"stroke": "transparent"
 				}
 			},
 			"entryOrder": [
@@ -656,7 +666,8 @@
 				"lanePanel3",
 				"laneTitle3",
 				"laneCount3",
-				"laneList3"
+				"laneList3",
+				"refColorScheme"
 			]
 		}
 	],

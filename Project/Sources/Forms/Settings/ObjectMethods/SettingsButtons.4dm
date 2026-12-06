@@ -1,3 +1,5 @@
+var $data : Object
+var $status : Object
 If (FORM Event.code=On Clicked)
 	If (FORM Event.objectName="saveButton")
 		$data:=New object

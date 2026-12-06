@@ -1,3 +1,11 @@
+var $data : Object
+var $event : Object
+var $item : Object
+var $laneIdx : Integer
+var $ok : Boolean
+var $status : Object
+var $taskID : Integer
+var $txt : Text
 Case of
 	: (FORM Event.code=On Selection Change)
 		Case of
@@ -15,7 +23,7 @@ Case of
 		Else
 			Form.selectedTaskTitle:=""
 		End if
-	: (FORM Event.code=On Double Click)
+	: (FORM Event.code=On Double Clicked)
 		Case of
 			: (FORM Event.objectName="laneList0")
 				$item:=Form.lane0Current

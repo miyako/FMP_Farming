@@ -1,4 +1,4 @@
-#DECLARE($data : Object)
+#DECLARE($data : Object)->$result : Object
 var $a : Object
 var $status : Object
 
@@ -9,13 +9,13 @@ If ($data.fullName=Null) || ($data.fullName="")
 	End if
 End if
 If ($data.fullName="")
-	RETURN({success: False; message: "名前を入力してください"})
+	return ({success: False; message: "名前を入力してください"})
 End if
 
 If (($data.assigneeID#Null) && ($data.assigneeID>0))
 	$a:=ds.Assignees.get($data.assigneeID)
 	If ($a=Null)
-		RETURN({success: False; message: "担当者が見つかりません"})
+		return ({success: False; message: "担当者が見つかりません"})
 	End if
 Else
 	$a:=ds.Assignees.new()
@@ -30,7 +30,7 @@ $a.email:=$data.email
 $a.kanbanStyle:=$data.kanbanStyle
 $status:=$a.save()
 If ($status.success)
-	RETURN({success: True; id: $a.ID})
+	return ({success: True; id: $a.ID})
 Else
-	RETURN({success: False; message: "保存に失敗しました"})
+	return ({success: False; message: "保存に失敗しました"})
 End if

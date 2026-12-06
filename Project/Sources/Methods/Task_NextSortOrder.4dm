@@ -1,4 +1,4 @@
-#DECLARE($params : Object)
+#DECLARE($params : Object)->$result : Integer
 var $sel : 4D.EntitySelection
 var $max : Integer
 var $t : Object
@@ -10,4 +10,4 @@ For each ($t; $sel)
 		$max:=$t.sortOrder
 	End if
 End for each
-RETURN($max+1)
+return ($max+1)

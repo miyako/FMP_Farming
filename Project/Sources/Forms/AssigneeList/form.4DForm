@@ -9,7 +9,6 @@
 		"onLoad",
 		"onUnload"
 	],
-	"css": "styleSheets.css",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 760,
@@ -173,6 +172,17 @@
 					"class": "messageText",
 					"enterable": false,
 					"borderStyle": "none"
+				},
+				"refColorScheme": {
+					"type": "rectangle",
+					"name": "refColorScheme",
+					"left": 0,
+					"top": 0,
+					"width": 1,
+					"height": 1,
+					"class": "refColorScheme",
+					"visibility": "hidden",
+					"stroke": "transparent"
 				}
 			},
 			"entryOrder": [
@@ -183,7 +193,8 @@
 				"deleteButton",
 				"closeButton",
 				"assigneeList",
-				"message"
+				"message",
+				"refColorScheme"
 			]
 		}
 	]

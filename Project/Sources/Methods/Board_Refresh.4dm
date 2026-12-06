@@ -24,6 +24,11 @@ var $q : Text
 var $aID : Integer
 var $laneIdx : Integer
 var $match : Boolean
+var $fg : Integer
+var $bg : Integer
+
+OBJECT GET RGB COLORS(*; "refColorScheme"; $fg; $bg)
+Form.darkMode:=($bg<8421504)
 
 $keepAssignee:=""
 $keepIndex:=0

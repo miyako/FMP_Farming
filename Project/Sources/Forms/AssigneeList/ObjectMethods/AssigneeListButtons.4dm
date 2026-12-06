@@ -1,3 +1,4 @@
+var $status : Object
 Case of
 	: (FORM Event.code=On Clicked)
 		Case of
@@ -11,7 +12,8 @@ Case of
 				End if
 			: (FORM Event.objectName="deleteButton")
 				If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
-					If (CONFIRM("この担当者を削除しますか？")=1)
+					CONFIRM("この担当者を削除しますか？")
+					If (OK=1)
 						$status:=Assignee_Delete(Form.selectedAssignee.id)
 						If ($status.success)
 							AssigneeList_Load
@@ -21,7 +23,7 @@ Case of
 					End if
 				End if
 	End case
-	: (FORM Event.code=On Double Click)
+	: (FORM Event.code=On Double Clicked)
 		If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
 			DIALOG("AssigneeEdit"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
 			AssigneeList_Load

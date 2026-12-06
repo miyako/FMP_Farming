@@ -9,7 +9,6 @@
 		"onLoad",
 		"onUnload"
 	],
-	"css": "styleSheets.css",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 520,

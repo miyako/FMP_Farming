@@ -1,22 +1,22 @@
-#DECLARE($taskID : Integer; $status : Text)
+#DECLARE($taskID : Integer; $status : Text)->$result : Object
 var $t : Variant
 var $st : Object
 
 $t:=ds.Tasks.get($taskID)
 If ($t=Null)
-	RETURN({success: False; message: "タスクが見つかりません"})
+	return ({success: False; message: "タスクが見つかりません"})
 End if
 If (($status=Null) || ($status=""))
-	RETURN({success: False; message: "ステータスが不正です"})
+	return ({success: False; message: "ステータスが不正です"})
 End if
 If ($t.status=$status)
-	RETURN({success: True; id: $taskID})
+	return ({success: True; id: $taskID})
 End if
 $t.status:=$status
 $t.sortOrder:=Task_NextSortOrder
 $st:=$t.save()
 If ($st.success)
-	RETURN({success: True; id: $taskID})
+	return ({success: True; id: $taskID})
 Else
-	RETURN({success: False; message: "移動に失敗しました"})
+	return ({success: False; message: "移動に失敗しました"})
 End if

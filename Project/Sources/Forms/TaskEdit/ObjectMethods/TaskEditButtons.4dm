@@ -1,3 +1,7 @@
+var $data : Object
+var $idx : Integer
+var $status : Object
+var $task : Variant
 Case of
 	: (FORM Event.code=On Clicked)
 		Case of
@@ -30,7 +34,8 @@ Case of
 				End if
 			: (FORM Event.objectName="deleteButton")
 				If ((Form.taskID#Null) && (Form.taskID>0))
-					If (CONFIRM("このタスクを削除しますか？")=1)
+					CONFIRM("このタスクを削除しますか？")
+					If (OK=1)
 						$task:=ds.Tasks.get(Form.taskID)
 						If ($task#Null)
 							$task.drop()
