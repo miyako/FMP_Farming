@@ -11,12 +11,12 @@
 	],
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
-	"windowMinWidth": 1180,
+	"windowMinWidth": 1200,
 	"windowMinHeight": 720,
-	"windowMaxWidth": 1180,
+	"windowMaxWidth": 1200,
 	"windowMaxHeight": 720,
-	"rightMargin": 0,
-	"bottomMargin": 0,
+	"rightMargin": 16,
+	"bottomMargin": 16,
 	"pages": [
 		{
 			"objects": {
@@ -25,7 +25,7 @@
 					"name": "bgBoard",
 					"left": 0,
 					"top": 0,
-					"width": 1180,
+					"width": 1200,
 					"height": 720,
 					"class": "boardBackground",
 					"sizingX": "grow",
@@ -36,7 +36,7 @@
 					"name": "headerBand",
 					"left": 0,
 					"top": 0,
-					"width": 1180,
+					"width": 1200,
 					"height": 64,
 					"class": "headerBand",
 					"sizingX": "grow"

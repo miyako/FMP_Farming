@@ -157,7 +157,7 @@ def form(name, method, objects, entry, **kw):
          "windowSizingX": kw.pop("windowSizingX", "fixed"), "windowSizingY": kw.pop("windowSizingY", "fixed"),
          "windowMinWidth": kw.pop("windowMinWidth", 400), "windowMinHeight": kw.pop("windowMinHeight", 300),
          "windowMaxWidth": kw.pop("windowMaxWidth", 400), "windowMaxHeight": kw.pop("windowMaxHeight", 300),
-         "rightMargin": 0, "bottomMargin": 0,
+         "rightMargin": 16, "bottomMargin": 16,
          "pages": [{"objects": objects, "entryOrder": entry}]}
     d.update(kw)
     return d
@@ -171,8 +171,9 @@ w("styleSheets.css", """.boardBackground { fill: #F3F6FA; }
 .lanePanel { fill: #FFFFFF; stroke: #D1D5DB; borderRadius: 10; }
 .laneTitle { stroke: #111827; fontSize: 15px; fontWeight: bold; }
 .laneCount { stroke: #6B7280; fontSize: 12px; }
-.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; }
-listbox.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; }
+.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; stroke: automatic; }
+listbox.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; stroke: automatic; }
+.formControl { stroke: automatic; }
 .dialogBackground { fill: #FFFFFF; stroke: #D1D5DB; }
 .dialogTitle { stroke: #111827; fontSize: 18px; fontWeight: bold; }
 .fieldLabel { stroke: #374151; fontSize: 12px; }
@@ -203,8 +204,8 @@ rectangle.refColorScheme { fill: #F3F6FA; visibility: hidden; }
 
 # ---------------- Board ----------------
 objs = {}
-objs["bgBoard"] = rect("bgBoard", 0, 0, 1180, 720, "boardBackground", sizingX="grow", sizingY="grow")
-objs["headerBand"] = rect("headerBand", 0, 0, 1180, 64, "headerBand", sizingX="grow")
+objs["bgBoard"] = rect("bgBoard", 0, 0, 1200, 720, "boardBackground", sizingX="grow", sizingY="grow")
+objs["headerBand"] = rect("headerBand", 0, 0, 1200, 64, "headerBand", sizingX="grow")
 objs["appTitle"] = text("appTitle", 24, 12, 360, 28, "農業タスク管理", "headerTitle")
 objs["companyName"] = text("companyName", 24, 40, 360, 18, "株式会社スプラッシュ", "headerSubtitle")
 objs["newTaskButton"] = button("newTaskButton", 850, 16, 130, 32, "新規タスク", "ObjectMethods/BoardButtons.4dm", events=["onClick"], cls="primaryButton")
@@ -223,7 +224,7 @@ for i, st in enumerate(["予定", "進行中", "終了", "完了"]):
     objs[f"laneCount{i}"] = input_(f"laneCount{i}", x+200, 142, 60, 20, f"Form.laneCount{i}", "integer", cls="laneCount", enterable=False, borderStyle="none", textAlign="right")
     objs[f"laneList{i}"] = lane_listbox(i)
 objs["refColorScheme"] = rect("refColorScheme", 0, 0, 1, 1, "refColorScheme", visibility="hidden", stroke="transparent")
-dump("Forms/Board/form.4DForm", form("Board", "method.4dm", objs, list(objs.keys()), windowTitle="kanbanBoard", windowMinWidth=1180, windowMinHeight=720, windowMaxWidth=1180, windowMaxHeight=720))
+dump("Forms/Board/form.4DForm", form("Board", "method.4dm", objs, list(objs.keys()), windowTitle="kanbanBoard", windowMinWidth=1200, windowMinHeight=720, windowMaxWidth=1200, windowMaxHeight=720))
 w("Forms/Board/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		Board_Refresh
@@ -413,7 +414,7 @@ y += 32
 objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"], defaultButton=True)
 objs["deleteButton"] = button("deleteButton", 300, y, 120, 32, "削除", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"])
 objs["cancelButton"] = button("cancelButton", 360, y, 120, 32, "キャンセル", action="cancel")
-dump("Forms/TaskEdit/form.4DForm", form("TaskEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=560, windowMaxWidth=520, windowMaxHeight=560))
+dump("Forms/TaskEdit/form.4DForm", form("TaskEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=620, windowMaxWidth=520, windowMaxHeight=620))
 w("Forms/TaskEdit/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		TaskEdit_Load
@@ -488,7 +489,7 @@ for c in objs["assigneeList"]["columns"]:
     c["enterable"] = False
 objs["message"] = input_("message", 24, 528, 712, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
 objs["refColorScheme"] = rect("refColorScheme", 0, 0, 1, 1, "refColorScheme", visibility="hidden", stroke="transparent")
-dump("Forms/AssigneeList/form.4DForm", form("AssigneeList", "method.4dm", objs, list(objs.keys()), windowMinWidth=760, windowMinHeight=560, windowMaxWidth=760, windowMaxHeight=560))
+dump("Forms/AssigneeList/form.4DForm", form("AssigneeList", "method.4dm", objs, list(objs.keys()), windowMinWidth=760, windowMinHeight=576, windowMaxWidth=760, windowMaxHeight=576))
 w("Forms/AssigneeList/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		AssigneeList_Load
@@ -547,7 +548,7 @@ y += 32
 objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"], defaultButton=True)
 objs["deleteButton"] = button("deleteButton", 300, y, 120, 32, "削除", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"])
 objs["cancelButton"] = button("cancelButton", 360, y, 120, 32, "キャンセル", action="cancel")
-dump("Forms/AssigneeEdit/form.4DForm", form("AssigneeEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=620, windowMaxWidth=520, windowMaxHeight=620))
+dump("Forms/AssigneeEdit/form.4DForm", form("AssigneeEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=480, windowMaxWidth=520, windowMaxHeight=480))
 w("Forms/AssigneeEdit/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		AssigneeEdit_Load
@@ -609,7 +610,7 @@ objs["message"] = input_("message", 24, y, 516, 22, "Form.message", "text", cls=
 y += 32
 objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/SettingsButtons.4dm", events=["onClick"], defaultButton=True)
 objs["cancelButton"] = button("cancelButton", 300, y, 120, 32, "キャンセル", action="cancel")
-dump("Forms/Settings/form.4DForm", form("Settings", "method.4dm", objs, list(objs.keys()), windowMinWidth=560, windowMinHeight=640, windowMaxWidth=560, windowMaxHeight=640))
+dump("Forms/Settings/form.4DForm", form("Settings", "method.4dm", objs, list(objs.keys()), windowMinWidth=560, windowMinHeight=520, windowMaxWidth=560, windowMaxHeight=520))
 w("Forms/Settings/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		Settings_Load

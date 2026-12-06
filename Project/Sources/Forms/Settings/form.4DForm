@@ -12,11 +12,11 @@
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 560,
-	"windowMinHeight": 640,
+	"windowMinHeight": 520,
 	"windowMaxWidth": 560,
-	"windowMaxHeight": 640,
-	"rightMargin": 0,
-	"bottomMargin": 0,
+	"windowMaxHeight": 520,
+	"rightMargin": 16,
+	"bottomMargin": 16,
 	"pages": [
 		{
 			"objects": {
