@@ -38,8 +38,8 @@ End if
 $item.kanbanStyle:=$style
 $item.styleLabel:=$style
 $dark:=((Form#Null) && (Value type(Form.darkMode)=Is boolean) && Form.darkMode)
-$item.fillColor:=$style="" ? (($dark) ? Board_RGB(42;42;42) : Board_RGB(221;221;221)) : Board_CardFill($style; $dark)
-$item.strokeColor:=$style="" ? (($dark) ? Board_RGB(74;74;74) : Board_RGB(208;208;208)) : Board_CardStroke($style; $dark)
+$item.fillColor:=$style="" ? (($dark) ? "#2A2A2A" : "#DDDDDD") : Board_CardFill($style; $dark)
+$item.strokeColor:=$style="" ? (($dark) ? "#4A4A4A" : "#D0D0D0") : Board_CardStroke($style; $dark)
 
 If ($task.startDate#Null)
 	If ($task.endDate#Null)

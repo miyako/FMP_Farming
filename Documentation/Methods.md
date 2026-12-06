@@ -9,8 +9,8 @@ Project methods live in `Project/Sources/Methods`. Form object methods live unde
 | `StartBoard` | `()` | Opens the Board form window; called by `DatabaseMethods/onStartup.4dm`. |
 | `Board_Refresh` | `($params : Object)` | Reloads assignee filter, search/status filters, lane collections, selected task, and dark-mode flag. Auto-imports seed data when empty. |
 | `Board_BuildItem` | `($task : Object) -> Object` | Converts a Tasks entity into a lane item object (title, period, assignee, card colors, alert label). |
-| `Board_CardFill` | `($style : Text; $dark : Boolean) -> Integer` | Kanban card fill color by style, theme-aware. |
-| `Board_CardStroke` | `($style : Text; $dark : Boolean) -> Integer` | Kanban card stroke color by style, theme-aware. |
+| `Board_CardFill` | `($style : Text; $dark : Boolean) -> Text` | Kanban card fill CSS color (`#RRGGBB`) by style, theme-aware. |
+| `Board_CardStroke` | `($style : Text; $dark : Boolean) -> Text` | Kanban card stroke CSS color (`#RRGGBB`) by style, theme-aware. |
 | `Board_RGB` | `($r,$g,$b : Integer) -> Integer` | Packs RGB into a 4D color longint. |
 | `ListBox_Meta` | `($item : Object) -> Object` | List-box Meta Info Expression bound as `ListBox_Meta(This)`; evaluated per row, returns `fill` from `$item.fillColor` plus theme-aware `stroke`, and selected-row highlight `fill`/`stroke`/`fontWeight` from `FORM Event.isRowSelected` (theme via `Form.darkMode`). |
 
