@@ -144,7 +144,7 @@ def lane_listbox(i):
         listboxType="collection", dataSource=f"Form.lane{i}", currentItemSource=f"Form.lane{i}Current",
         rowHeight="64px",
         resizingMode="legacy", showHeaders=False, scrollbarVertical="automatic", selectionMode="single",
-        verticalAlign="middle", dragging="custom", dropping="custom", cls="laneList", hideSystemHighlight=True, metaSource="ListBox_Meta")) | {"columns": [
+        verticalAlign="middle", dragging="custom", dropping="custom", cls="laneList", hideSystemHighlight=True, metaSource="ListBox_Meta(This)")) | {"columns": [
         col("colTitle", "This.title", 150, wordwrap="normal", rowHeightAuto=True, enterable=False, verticalAlign="middle", textAlign="left"),
         col("colPeriod", "This.period", 96, enterable=False, verticalAlign="middle", textAlign="left"),
         col("colAssignee", "This.assigneeName", 84, enterable=False, verticalAlign="middle", textAlign="left"),
@@ -477,7 +477,7 @@ objs["assigneeList"] = O("listbox", "assigneeList", **base(24, 100, 712, 420,
     listboxType="collection", dataSource="Form.assignees", currentItemSource="Form.selectedAssignee",
     rowHeight="56px",
     resizingMode="legacy", showHeaders=True, scrollbarVertical="automatic", selectionMode="single",
-    verticalAlign="middle", cls="laneList", hideSystemHighlight=True, metaSource="ListBox_Meta", method="ObjectMethods/AssigneeListButtons.4dm", events=["onDoubleClick"]))
+    verticalAlign="middle", cls="laneList", hideSystemHighlight=True, metaSource="ListBox_Meta(This)", method="ObjectMethods/AssigneeListButtons.4dm", events=["onDoubleClick"]))
 objs["assigneeList"]["columns"] = [
     col("colName", "This.fullName", 160, truncateMode="none"),
     col("colDept", "This.department", 140, truncateMode="none"),

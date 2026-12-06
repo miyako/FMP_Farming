@@ -250,7 +250,7 @@
 					"dropping": "custom",
 					"cls": "laneList",
 					"hideSystemHighlight": true,
-					"metaSource": "ListBox_Meta",
+					"metaSource": "ListBox_Meta(This)",
 					"columns": [
 						{
 							"name": "colTitle",
@@ -357,7 +357,7 @@
 					"dropping": "custom",
 					"cls": "laneList",
 					"hideSystemHighlight": true,
-					"metaSource": "ListBox_Meta",
+					"metaSource": "ListBox_Meta(This)",
 					"columns": [
 						{
 							"name": "colTitle",
@@ -464,7 +464,7 @@
 					"dropping": "custom",
 					"cls": "laneList",
 					"hideSystemHighlight": true,
-					"metaSource": "ListBox_Meta",
+					"metaSource": "ListBox_Meta(This)",
 					"columns": [
 						{
 							"name": "colTitle",
@@ -571,7 +571,7 @@
 					"dropping": "custom",
 					"cls": "laneList",
 					"hideSystemHighlight": true,
-					"metaSource": "ListBox_Meta",
+					"metaSource": "ListBox_Meta(This)",
 					"columns": [
 						{
 							"name": "colTitle",
