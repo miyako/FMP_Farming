@@ -23,6 +23,7 @@ For each ($a; $sel)
 	$item.fillColor:=Board_CardFill($a.kanbanStyle; $dark)
 	$item.strokeColor:=Board_CardStroke($a.kanbanStyle; $dark)
 	$item.fontColor:=$dark ? "#F3F4F6" : "#111827"
+	$item.selection:=Board_CardSelect($a.kanbanStyle; $dark)
 	Form.assignees.push($item)
 End for each
 Form.selectedAssignee:=Null

@@ -11,8 +11,9 @@ Project methods live in `Project/Sources/Methods`. Form object methods live unde
 | `Board_BuildItem` | `($task : Object) -> Object` | Converts a Tasks entity into a lane item object (title, period, assignee, card colors, alert label). |
 | `Board_CardFill` | `($style : Text; $dark : Boolean) -> Text` | Kanban card fill CSS color (`#RRGGBB`) by style, theme-aware. |
 | `Board_CardStroke` | `($style : Text; $dark : Boolean) -> Text` | Kanban card stroke CSS color (`#RRGGBB`) by style, theme-aware. |
+| `Board_CardSelect` | `($style : Text; $dark : Boolean) -> Object` | Selected-row `{fill; stroke}` CSS color pair per style — a lighter shade of the card hue in dark mode, a soft tint in light mode. |
 | `Board_RGB` | `($r,$g,$b : Integer) -> Integer` | Packs RGB into a 4D color longint. |
-| `ListBox_Meta` | `($item : Object) -> Object` | List-box Meta Info Expression bound as `ListBox_Meta(This)`; evaluated per row, returns `fill` from `$item.fillColor` and `stroke` from `$item.fontColor` (both resolved at build time in `Board_BuildItem`/`AssigneeList_Load`), plus selected-row highlight `fill`/`stroke`/`fontWeight` from `FORM Event.isRowSelected` (appearance via `Form.darkMode`). |
+| `ListBox_Meta` | `($item : Object) -> Object` | List-box Meta Info Expression bound as `ListBox_Meta(This)`; evaluated per row, returns `fill` from `$item.fillColor` and `stroke` from `$item.fontColor` (both resolved at build time in `Board_BuildItem`/`AssigneeList_Load`), plus selected-row highlight `fill`/`stroke`/`fontWeight` from `FORM Event.isRowSelected` using `$item.selection` (per-style pair from `Board_CardSelect`). |
 
 ## Tasks
 

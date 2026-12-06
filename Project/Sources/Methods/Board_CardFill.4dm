@@ -2,19 +2,19 @@
 If ($dark)
 	Case of
 		: ($style="Blue")
-			return ("#2563EB")
+			return ("#1E40AF")
 		: ($style="Green")
-			return ("#16A34A")
+			return ("#166534")
 		: ($style="Yellow")
-			return ("#A16207")
+			return ("#854D0E")
 		: ($style="Red")
-			return ("#DC2626")
+			return ("#991B1B")
 		: ($style="Purple")
-			return ("#9333EA")
+			return ("#6B21A8")
 		: ($style="Gray")
-			return ("#4B5563")
+			return ("#374151")
 		: (True)
-			return ("#475569")
+			return ("#3F3F46")
 	End case
 Else
 	Case of
