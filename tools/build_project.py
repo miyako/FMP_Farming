@@ -142,7 +142,7 @@ def lane_listbox(i):
     x = 20 + i*292
     return O("listbox", f"laneList{i}", **base(x+8, 172, 276, 500,
         listboxType="collection", dataSource=f"Form.lane{i}", currentItemSource=f"Form.lane{i}Current",
-        rowFillSource="This.fillColor", rowStrokeSource="This.strokeColor", rowHeight="64px",
+        rowHeight="64px",
         resizingMode="legacy", showHeaders=False, scrollbarVertical="automatic", selectionMode="single",
         verticalAlign="middle", dragging="custom", dropping="custom", cls="laneList", hideSystemHighlight=True, metaSource="ListBox_Meta")) | {"columns": [
         col("colTitle", "This.title", 150, wordwrap="normal", rowHeightAuto=True, enterable=False, verticalAlign="middle", textAlign="left"),
@@ -475,7 +475,7 @@ objs["deleteButton"] = button("deleteButton", 596, 56, 76, 32, "削除", "Object
 objs["closeButton"] = button("closeButton", 680, 56, 60, 32, "閉じる", action="cancel")
 objs["assigneeList"] = O("listbox", "assigneeList", **base(24, 100, 712, 420,
     listboxType="collection", dataSource="Form.assignees", currentItemSource="Form.selectedAssignee",
-    rowFillSource="This.fillColor", rowStrokeSource="This.strokeColor", rowHeight="56px",
+    rowHeight="56px",
     resizingMode="legacy", showHeaders=True, scrollbarVertical="automatic", selectionMode="single",
     verticalAlign="middle", cls="laneList", hideSystemHighlight=True, metaSource="ListBox_Meta", method="ObjectMethods/AssigneeListButtons.4dm", events=["onDoubleClick"]))
 objs["assigneeList"]["columns"] = [

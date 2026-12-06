@@ -104,8 +104,6 @@
 					"listboxType": "collection",
 					"dataSource": "Form.assignees",
 					"currentItemSource": "Form.selectedAssignee",
-					"rowFillSource": "This.fillColor",
-					"rowStrokeSource": "This.strokeColor",
 					"rowHeight": "56px",
 					"resizingMode": "legacy",
 					"showHeaders": true,
