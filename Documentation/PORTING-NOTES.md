@@ -40,6 +40,34 @@ Chokepoints, failures, and findings from porting the Claris FileMaker sample
   `dragging`/`dropping: "custom"`, `On Begin Drag Over` /
   `On Drag Over` / `On Drop`, a text pasteboard task id, and `Task_Move`.
 
+## UI / appearance findings (4D 21.2 LTS)
+
+- The stylesheet must be `Project/Sources/styleSheets.css` — files under
+  `Sources/Forms/` are **not** auto-loaded. `prefers-color-scheme` is
+  resolved at form load, so theme changes need a form close/reopen.
+- `rightMargin: 0` on forms whose background rectangle dictates the full
+  width (otherwise the banner gets a right-side gap); `bottomMargin: 16`
+  keeps controls off the bottom window edge.
+- A bare `DIALOG(form)` with no prior `Open form window` renders the form
+  inside the application splash window. Dialogs go through
+  `Methods/OpenModal.4dm` (`Open form window` + `Movable form dialog box`
+  + blocking `DIALOG` + `CLOSE WINDOW`).
+- IDE Check Syntax / `Compile project` are stricter than LSP
+  `check-syntax`: undeclared locals in form/object methods, `-> $result :
+  Type` return declarations, the real constant is `On Double Clicked`
+  (not `On Double Click`), and `CONFIRM`/`DIALOG` are procedures — test
+  `OK=1` afterwards instead of using them as booleans.
+- List-box selection styling: `hideSystemHighlight: true` +
+  `metaSource: "ListBox_Meta(This)"`. The row element must be passed as an
+  argument — `This` is not bound inside the meta method. Meta `fill`/
+  `stroke` are **CSS color strings** (`"#RRGGBB"`); packed 4D color
+  integers are silently ignored while string attributes (`fontWeight`)
+  still apply. Per-row theme colors are resolved at build time
+  (`$item.fillColor`/`$item.fontColor` in `Board_BuildItem` /
+  `AssigneeList_Load`) rather than re-deriving `Form.darkMode` per row.
+  `metaSource` supersedes `rowFillSource`/`rowStrokeSource` — the IDE
+  blanks those properties on save.
+
 ## tool4d / headless findings (4D 21.2 LTS 100695)
 
 - `--dataless` gives no working ORDA: touching `ds` raises
