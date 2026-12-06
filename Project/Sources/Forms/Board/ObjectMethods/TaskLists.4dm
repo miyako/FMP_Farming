@@ -1,14 +1,8 @@
-var $dark : Variant
 var $data : Object
 var $event : Object
-var $hiFill : Variant
-var $hiStroke : Variant
-var $hit : Variant
-var $it : Variant
 var $item : Object
 var $laneIdx : Integer
 var $ok : Boolean
-var $selID : Variant
 var $status : Object
 var $taskID : Integer
 var $txt : Text
@@ -29,37 +23,6 @@ Case of
 		Else
 			Form.selectedTaskTitle:=""
 		End if
-		$selID:=0
-		If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.id#Null))
-			$selID:=Form.selectedTask.id
-		End if
-		$dark:=Form.darkMode
-		$hiFill:=$dark ? Board_RGB(30;58;95) : Board_RGB(219;234;254)
-		$hiStroke:=$dark ? Board_RGB(96;165;250) : Board_RGB(37;99;235)
-		For each ($it; Form.lane0)
-			$hit:=($it.id=$selID)
-			$it.fillColor:=$hit ? $hiFill : $it.baseFill
-			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
-			$it.selected:=$hit
-		End for each
-		For each ($it; Form.lane1)
-			$hit:=($it.id=$selID)
-			$it.fillColor:=$hit ? $hiFill : $it.baseFill
-			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
-			$it.selected:=$hit
-		End for each
-		For each ($it; Form.lane2)
-			$hit:=($it.id=$selID)
-			$it.fillColor:=$hit ? $hiFill : $it.baseFill
-			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
-			$it.selected:=$hit
-		End for each
-		For each ($it; Form.lane3)
-			$hit:=($it.id=$selID)
-			$it.fillColor:=$hit ? $hiFill : $it.baseFill
-			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
-			$it.selected:=$hit
-		End for each
 	: (FORM Event.code=On Double Clicked)
 		Case of
 			: (FORM Event.objectName="laneList0")

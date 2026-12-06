@@ -114,9 +114,9 @@
 					"verticalAlign": "middle",
 					"cls": "laneList",
 					"hideSystemHighlight": true,
+					"metaSource": "ListBox_Meta",
 					"method": "ObjectMethods/AssigneeListButtons.4dm",
 					"events": [
-						"onSelectionChange",
 						"onDoubleClick"
 					],
 					"columns": [

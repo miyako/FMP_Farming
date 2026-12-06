@@ -22,9 +22,6 @@ For each ($a; $sel)
 	$item.kanbanStyle:=$a.kanbanStyle
 	$item.fillColor:=Board_CardFill($a.kanbanStyle; $dark)
 	$item.strokeColor:=Board_CardStroke($a.kanbanStyle; $dark)
-	$item.baseFill:=$item.fillColor
-	$item.baseStroke:=$item.strokeColor
-	$item.selected:=False
 	Form.assignees.push($item)
 End for each
 Form.selectedAssignee:=Null

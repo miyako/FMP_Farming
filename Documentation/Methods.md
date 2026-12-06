@@ -12,6 +12,7 @@ Project methods live in `Project/Sources/Methods`. Form object methods live unde
 | `Board_CardFill` | `($style : Text; $dark : Boolean) -> Integer` | Kanban card fill color by style, theme-aware. |
 | `Board_CardStroke` | `($style : Text; $dark : Boolean) -> Integer` | Kanban card stroke color by style, theme-aware. |
 | `Board_RGB` | `($r,$g,$b : Integer) -> Integer` | Packs RGB into a 4D color longint. |
+| `ListBox_Meta` | `() -> Object` | List-box Meta Info Expression; returns selected-row `fill`/`stroke`/`fontWeight` from `FORM Event.isRowSelected` (theme-aware via `Form.darkMode`). |
 
 ## Tasks
 
