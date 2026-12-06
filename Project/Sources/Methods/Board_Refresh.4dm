@@ -1,4 +1,4 @@
-#DECLARE()
+#DECLARE($params : Object)
 If (Form=Null)
 	return
 End if
@@ -56,10 +56,14 @@ End for
 Form.assigneeFilter.index:=$keepIndex
 Form.assigneeFilterIds:=$ids
 
-If (Form.statusFilter=Null)
+If (Value type(Form.statusFilter)#Is text)
 	Form.statusFilter:="すべて"
+Else
+	If (Form.statusFilter="")
+		Form.statusFilter:="すべて"
+	End if
 End if
-If (Form.searchText=Null)
+If (Value type(Form.searchText)#Is text)
 	Form.searchText:=""
 End if
 If (Value type(Form.laneStatuses)#Is collection)

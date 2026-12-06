@@ -75,12 +75,12 @@ def lane_listbox(i):
         listboxType="collection", dataSource=f"Form.lane{i}", currentItemSource=f"Form.lane{i}Current",
         rowFillSource="This.fillColor", rowStrokeSource="This.strokeColor", rowHeight="64px",
         resizingMode="legacy", showHeaders=False, scrollbarVertical="automatic", selectionMode="single",
-        verticalAlign="middle", cls="laneList")) | {"columns": [
+        verticalAlign="middle", dragging="custom", dropping="custom", cls="laneList")) | {"columns": [
         col("colTitle", "This.title", 150, wordwrap="normal", rowHeightAuto=True, enterable=False, verticalAlign="middle", textAlign="left"),
         col("colPeriod", "This.period", 96, enterable=False, verticalAlign="middle", textAlign="left"),
         col("colAssignee", "This.assigneeName", 84, enterable=False, verticalAlign="middle", textAlign="left"),
         col("colStyle", "This.styleLabel", 60, enterable=False, verticalAlign="middle", textAlign="left"),
-    ], "method": "ObjectMethods/TaskLists.4dm", "events": ["onSelectionChange", "onDoubleClick"]}
+    ], "method": "ObjectMethods/TaskLists.4dm", "events": ["onSelectionChange", "onDoubleClick", "onBeginDragOver", "onDragOver", "onDrop"]}
 
 def form(name, method, objects, entry, **kw):
     d = {"$4d": {"version": "1.0", "kind": "form"}, "name": name, "method": method,
@@ -147,7 +147,7 @@ for i, st in enumerate(["予定", "進行中", "終了", "完了"]):
     objs[f"laneTitle{i}"] = text(f"laneTitle{i}", x+12, 140, 200, 24, st, "laneTitle")
     objs[f"laneCount{i}"] = input_(f"laneCount{i}", x+200, 142, 60, 20, f"Form.laneCount{i}", "integer", cls="laneCount", enterable=False, borderStyle="none", textAlign="right")
     objs[f"laneList{i}"] = lane_listbox(i)
-dump("Forms/Board.4DForm", form("Board", "method.4dm", objs, list(objs.keys()), windowTitle="kanbanBoard", windowMinWidth=1180, windowMinHeight=720, windowMaxWidth=1180, windowMaxHeight=720))
+dump("Forms/Board/form.4DForm", form("Board", "method.4dm", objs, list(objs.keys()), windowTitle="kanbanBoard", windowMinWidth=1180, windowMinHeight=720, windowMaxWidth=1180, windowMaxHeight=720))
 w("Forms/Board/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		Board_Refresh
@@ -193,10 +193,14 @@ End if
 w("Forms/Board/ObjectMethods/TaskLists.4dm", """Case of
 	: (FORM Event.code=On Selection Change)
 		Case of
-			: (FORM Event.objectName="laneList0") Form.selectedTask:=Form.lane0Current
-			: (FORM Event.objectName="laneList1") Form.selectedTask:=Form.lane1Current
-			: (FORM Event.objectName="laneList2") Form.selectedTask:=Form.lane2Current
-			: (FORM Event.objectName="laneList3") Form.selectedTask:=Form.lane3Current
+			: (FORM Event.objectName="laneList0")
+				Form.selectedTask:=Form.lane0Current
+			: (FORM Event.objectName="laneList1")
+				Form.selectedTask:=Form.lane1Current
+			: (FORM Event.objectName="laneList2")
+				Form.selectedTask:=Form.lane2Current
+			: (FORM Event.objectName="laneList3")
+				Form.selectedTask:=Form.lane3Current
 		End case
 		If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.title#Null))
 			Form.selectedTaskTitle:="選択中: "+Form.selectedTask.title
@@ -205,15 +209,92 @@ w("Forms/Board/ObjectMethods/TaskLists.4dm", """Case of
 		End if
 	: (FORM Event.code=On Double Click)
 		Case of
-			: (FORM Event.objectName="laneList0") $item:=Form.lane0Current
-			: (FORM Event.objectName="laneList1") $item:=Form.lane1Current
-			: (FORM Event.objectName="laneList2") $item:=Form.lane2Current
-			: (FORM Event.objectName="laneList3") $item:=Form.lane3Current
+			: (FORM Event.objectName="laneList0")
+				$item:=Form.lane0Current
+			: (FORM Event.objectName="laneList1")
+				$item:=Form.lane1Current
+			: (FORM Event.objectName="laneList2")
+				$item:=Form.lane2Current
+			: (FORM Event.objectName="laneList3")
+				$item:=Form.lane3Current
 		End case
 		If ((Value type($item)=Is object) && ($item.id#Null))
 			$data:=New object("isNew"; False; "task"; $item)
 			DIALOG("TaskEdit"; $data)
 			Board_Refresh
+		End if
+	: (FORM Event.code=On Begin Drag Over)
+		$event:=FORM Event
+		$ok:=False
+		Case of
+			: ($event.objectName="laneList0")
+				If (($event.row>0) && ($event.row<=Form.lane0.length))
+					$item:=Form.lane0[$event.row-1]
+					If ((Value type($item)=Is object) && ($item.id#Null))
+						SET TEXT TO PASTEBOARD(String($item.id))
+						$ok:=True
+					End if
+				End if
+			: ($event.objectName="laneList1")
+				If (($event.row>0) && ($event.row<=Form.lane1.length))
+					$item:=Form.lane1[$event.row-1]
+					If ((Value type($item)=Is object) && ($item.id#Null))
+						SET TEXT TO PASTEBOARD(String($item.id))
+						$ok:=True
+					End if
+				End if
+			: ($event.objectName="laneList2")
+				If (($event.row>0) && ($event.row<=Form.lane2.length))
+					$item:=Form.lane2[$event.row-1]
+					If ((Value type($item)=Is object) && ($item.id#Null))
+						SET TEXT TO PASTEBOARD(String($item.id))
+						$ok:=True
+					End if
+				End if
+			: ($event.objectName="laneList3")
+				If (($event.row>0) && ($event.row<=Form.lane3.length))
+					$item:=Form.lane3[$event.row-1]
+					If ((Value type($item)=Is object) && ($item.id#Null))
+						SET TEXT TO PASTEBOARD(String($item.id))
+						$ok:=True
+					End if
+				End if
+		End case
+		If ($ok)
+			RETURN(0)
+		Else
+			RETURN(-1)
+		End if
+	: (FORM Event.code=On Drag Over)
+		$txt:=Get text from pasteboard
+		If ((Value type($txt)=Is text) && (Num($txt)>0))
+			RETURN(0)
+		Else
+			RETURN(-1)
+		End if
+	: (FORM Event.code=On Drop)
+		$event:=FORM Event
+		$laneIdx:=-1
+		Case of
+			: ($event.objectName="laneList0")
+				$laneIdx:=0
+			: ($event.objectName="laneList1")
+				$laneIdx:=1
+			: ($event.objectName="laneList2")
+				$laneIdx:=2
+			: ($event.objectName="laneList3")
+				$laneIdx:=3
+		End case
+		If (($laneIdx>=0) && (Value type(Form.laneStatuses)=Is collection) && ($laneIdx<Form.laneStatuses.length))
+			$taskID:=Num(Get text from pasteboard)
+			If ($taskID>0)
+				$status:=Task_Move($taskID; Form.laneStatuses[$laneIdx])
+				If ($status.success)
+					Board_Refresh
+				Else
+					Form.message:=$status.message
+				End if
+			End if
 		End if
 End case
 """)
@@ -255,7 +336,7 @@ y += 32
 objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"], defaultButton=True)
 objs["deleteButton"] = button("deleteButton", 300, y, 120, 32, "削除", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"])
 objs["cancelButton"] = button("cancelButton", 360, y, 120, 32, "キャンセル", action="cancel")
-dump("Forms/TaskEdit.4DForm", form("TaskEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=560, windowMaxWidth=520, windowMaxHeight=560))
+dump("Forms/TaskEdit/form.4DForm", form("TaskEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=560, windowMaxWidth=520, windowMaxHeight=560))
 w("Forms/TaskEdit/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		TaskEdit_Load
@@ -279,9 +360,9 @@ w("Forms/TaskEdit/ObjectMethods/TaskEditButtons.4dm", """Case of
 				$data.style:=Form.style
 				$data.assigneeID:=Form.assigneeID
 				$data.assignedTo:=Form.assignedTo
-				If ((Value type(Form.assigneeFilter)=Is object) && (Form.assigneeFilter.index>0))
+				If ((Value type(Form.assigneeFilter)=Is object) && (Form.assigneeFilter.index#Null))
 					$idx:=Form.assigneeFilter.index
-					If (($idx>=0) && ($idx<Count(Form.assigneeIds)))
+					If (($idx>=0) && ($idx<Form.assigneeIds.length))
 						$data.assigneeID:=Form.assigneeIds[$idx]
 					End if
 				End if
@@ -328,7 +409,7 @@ objs["assigneeList"]["columns"] = [
 for c in objs["assigneeList"]["columns"]:
     c["enterable"] = False
 objs["message"] = input_("message", 24, 528, 712, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
-dump("Forms/AssigneeList.4DForm", form("AssigneeList", "method.4dm", objs, list(objs.keys()), windowMinWidth=760, windowMinHeight=560, windowMaxWidth=760, windowMaxHeight=560))
+dump("Forms/AssigneeList/form.4DForm", form("AssigneeList", "method.4dm", objs, list(objs.keys()), windowMinWidth=760, windowMinHeight=560, windowMaxWidth=760, windowMaxHeight=560))
 w("Forms/AssigneeList/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		AssigneeList_Load
@@ -348,10 +429,11 @@ w("Forms/AssigneeList/ObjectMethods/AssigneeListButtons.4dm", """Case of
 			: (FORM Event.objectName="deleteButton")
 				If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
 					If (CONFIRM("この担当者を削除しますか？")=1)
-						$a:=ds.Assignees.get(Form.selectedAssignee.id)
-						If ($a#Null)
-							$a.drop()
+						$status:=Assignee_Delete(Form.selectedAssignee.id)
+						If ($status.success)
 							AssigneeList_Load
+						Else
+							Form.message:=$status.message
 						End if
 					End if
 				End if
@@ -385,7 +467,7 @@ y += 32
 objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"], defaultButton=True)
 objs["deleteButton"] = button("deleteButton", 300, y, 120, 32, "削除", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"])
 objs["cancelButton"] = button("cancelButton", 360, y, 120, 32, "キャンセル", action="cancel")
-dump("Forms/AssigneeEdit.4DForm", form("AssigneeEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=620, windowMaxWidth=520, windowMaxHeight=620))
+dump("Forms/AssigneeEdit/form.4DForm", form("AssigneeEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=620, windowMaxWidth=520, windowMaxHeight=620))
 w("Forms/AssigneeEdit/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		AssigneeEdit_Load
@@ -414,10 +496,11 @@ w("Forms/AssigneeEdit/ObjectMethods/AssigneeEditButtons.4dm", """Case of
 			: (FORM Event.objectName="deleteButton")
 				If ((Form.assigneeID#Null) && (Form.assigneeID>0))
 					If (CONFIRM("この担当者を削除しますか？")=1)
-						$a:=ds.Assignees.get(Form.assigneeID)
-						If ($a#Null)
-							$a.drop()
+						$status:=Assignee_Delete(Form.assigneeID)
+						If ($status.success)
 							ACCEPT
+						Else
+							Form.message:=$status.message
 						End if
 					End if
 				End if
@@ -445,7 +528,7 @@ objs["message"] = input_("message", 24, y, 516, 22, "Form.message", "text", cls=
 y += 32
 objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/SettingsButtons.4dm", events=["onClick"], defaultButton=True)
 objs["cancelButton"] = button("cancelButton", 300, y, 120, 32, "キャンセル", action="cancel")
-dump("Forms/Settings.4DForm", form("Settings", "method.4dm", objs, list(objs.keys()), windowMinWidth=560, windowMinHeight=640, windowMaxWidth=560, windowMaxHeight=640))
+dump("Forms/Settings/form.4DForm", form("Settings", "method.4dm", objs, list(objs.keys()), windowMinWidth=560, windowMinHeight=640, windowMaxWidth=560, windowMaxHeight=640))
 w("Forms/Settings/method.4dm", """Case of
 	: (FORM Event.code=On Load)
 		Settings_Load
@@ -478,13 +561,13 @@ var $a : Object
 var $status : Object
 
 If ($data.title=Null) || ($data.title="")
-	return {success: False; message: "タイトルを入力してください"}
+	RETURN({success: False; message: "タイトルを入力してください"})
 End if
 
 If (($data.taskID#Null) && ($data.taskID>0))
 	$task:=ds.Tasks.get($data.taskID)
 	If ($task=Null)
-		return {success: False; message: "タスクが見つかりません"}
+		RETURN({success: False; message: "タスクが見つかりません"})
 	End if
 Else
 	$task:=ds.Tasks.new()
@@ -518,22 +601,22 @@ If (($data.assigneeID#Null) && ($data.assigneeID>0))
 			$task.kanbanStyle:=$a.kanbanStyle
 		End if
 	Else
-		$task.assigneeID:=0
+		$task.assigneeID:=Null
 		$task.assignedTo:=$data.assignedTo
 	End if
 Else
-	$task.assigneeID:=0
+	$task.assigneeID:=Null
 	$task.assignedTo:=$data.assignedTo
 End if
 
 $status:=$task.save()
 If ($status.success)
-	return {success: True; id: $task.ID}
+	RETURN({success: True; id: $task.ID})
 Else
-	return {success: False; message: "保存に失敗しました ("+String($status.status)+")"}
+	RETURN({success: False; message: "保存に失敗しました ("+String($status.status)+")"})
 End if
 """)
-w("Methods/Task_NextSortOrder.4dm", """#DECLARE()
+w("Methods/Task_NextSortOrder.4dm", """#DECLARE($params : Object)
 var $sel : 4D.EntitySelection
 var $max : Integer
 var $t : Object
@@ -544,18 +627,16 @@ For each ($t; $sel)
 	If (($t.sortOrder#Null) && ($t.sortOrder>$max))
 		$max:=$t.sortOrder
 	End if
-End for
-return $max+1
+End for each
+RETURN($max+1)
 """)
-w("Methods/TaskEdit_Load.4dm", """If ((Value type(Form.assigneeFilter)=Is object) && (Form.assigneeFilter.index#Null))
-End if
-Form.assigneeValues:=New collection()
+w("Methods/TaskEdit_Load.4dm", """Form.assigneeValues:=New collection("担当者なし")
 Form.assigneeIds:=New collection(0)
 $sel:=ds.Assignees.all().orderBy("fullName asc")
 For each ($a; $sel)
 	Form.assigneeValues.push($a.fullName)
 	Form.assigneeIds.push($a.ID)
-End for
+End for each
 If (Value type(Form.assigneeFilter)#Is object)
 	Form.assigneeFilter:=New object
 End if
@@ -577,7 +658,7 @@ If ((Value type(Form.task)=Is object) && (Form.task.id#Null))
 	Form.style:=Form.task.kanbanStyle
 	Form.assigneeID:=Form.task.assigneeID
 	Form.assignedTo:=Form.task.assignedTo
-	For ($i; 0; Count(Form.assigneeIds)-1)
+	For ($i; 0; Form.assigneeIds.length-1)
 		If (Form.assigneeIds[$i]=Form.assigneeID)
 			Form.assigneeFilter.index:=$i
 		End if
@@ -616,7 +697,7 @@ For each ($a; $sel)
 	$item.fillColor:=Board_CardFill($a.kanbanStyle)
 	$item.strokeColor:=Board_CardStroke($a.kanbanStyle)
 	Form.assignees.push($item)
-End for
+End for each
 Form.selectedAssignee:=Null
 Form.message:=""
 """)
@@ -649,16 +730,18 @@ var $status : Object
 
 If ($data.fullName=Null) || ($data.fullName="")
 	$data.fullName:=($data.lastName#Null ? $data.lastName : "")+" "+($data.firstName#Null ? $data.firstName : "")
-	$data.fullName:=String replace string($data.fullName; "  "; " ")
+	If ($data.fullName=" ")
+		$data.fullName:=""
+	End if
 End if
 If ($data.fullName="")
-	return {success: False; message: "名前を入力してください"}
+	RETURN({success: False; message: "名前を入力してください"})
 End if
 
 If (($data.assigneeID#Null) && ($data.assigneeID>0))
 	$a:=ds.Assignees.get($data.assigneeID)
 	If ($a=Null)
-		return {success: False; message: "担当者が見つかりません"}
+		RETURN({success: False; message: "担当者が見つかりません"})
 	End if
 Else
 	$a:=ds.Assignees.new()
@@ -673,9 +756,9 @@ $a.email:=$data.email
 $a.kanbanStyle:=$data.kanbanStyle
 $status:=$a.save()
 If ($status.success)
-	return {success: True; id: $a.ID}
+	RETURN({success: True; id: $a.ID})
 Else
-	return {success: False; message: "保存に失敗しました"}
+	RETURN({success: False; message: "保存に失敗しました"})
 End if
 """)
 w("Methods/Settings_Load.4dm", """Form.systemTitle:=""
@@ -719,9 +802,67 @@ $s.companyPhone:=$data.companyPhone
 $s.kanbanConfig:=$data.kanbanConfig
 $status:=$s.save()
 If ($status.success)
-	return {success: True}
+	RETURN({success: True})
 Else
-	return {success: False; message: "保存に失敗しました"}
+	RETURN({success: False; message: "保存に失敗しました"})
+End if
+""")
+
+w("Methods/Assignee_Delete.4dm", """#DECLARE($assigneeID : Integer)
+var $a : Variant
+var $sel : 4D.EntitySelection
+var $t : Object
+var $st : Object
+var $cleared : Integer
+
+$a:=ds.Assignees.get($assigneeID)
+If ($a=Null)
+	RETURN({success: False; message: "担当者が見つかりません"})
+End if
+
+$cleared:=0
+$sel:=ds.Tasks.all()
+For each ($t; $sel)
+	If ($t.assigneeID=$assigneeID)
+		$t.assigneeID:=Null
+		$t.assignee:=Null
+		$st:=$t.save()
+		If (Not($st.success))
+			RETURN({success: False; message: "タスクの更新に失敗しました"})
+		End if
+		$cleared:=$cleared+1
+	End if
+End for each
+
+$st:=$a.drop()
+If ($st.success)
+	RETURN({success: True; clearedTasks: $cleared})
+Else
+	RETURN({success: False; message: "削除に失敗しました"})
+End if
+""")
+
+w("Methods/Task_Move.4dm", """#DECLARE($taskID : Integer; $status : Text)
+var $t : Variant
+var $st : Object
+
+$t:=ds.Tasks.get($taskID)
+If ($t=Null)
+	RETURN({success: False; message: "タスクが見つかりません"})
+End if
+If (($status=Null) || ($status=""))
+	RETURN({success: False; message: "ステータスが不正です"})
+End if
+If ($t.status=$status)
+	RETURN({success: True; id: $taskID})
+End if
+$t.status:=$status
+$t.sortOrder:=Task_NextSortOrder
+$st:=$t.save()
+If ($st.success)
+	RETURN({success: True; id: $taskID})
+Else
+	RETURN({success: False; message: "移動に失敗しました"})
 End if
 """)
 

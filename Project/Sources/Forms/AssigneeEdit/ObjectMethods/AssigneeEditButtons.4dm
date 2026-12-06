@@ -21,10 +21,11 @@ Case of
 			: (FORM Event.objectName="deleteButton")
 				If ((Form.assigneeID#Null) && (Form.assigneeID>0))
 					If (CONFIRM("この担当者を削除しますか？")=1)
-						$a:=ds.Assignees.get(Form.assigneeID)
-						If ($a#Null)
-							$a.drop()
+						$status:=Assignee_Delete(Form.assigneeID)
+						If ($status.success)
 							ACCEPT
+						Else
+							Form.message:=$status.message
 						End if
 					End if
 				End if

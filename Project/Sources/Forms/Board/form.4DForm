@@ -249,6 +249,8 @@
 					"scrollbarVertical": "automatic",
 					"selectionMode": "single",
 					"verticalAlign": "middle",
+					"dragging": "custom",
+					"dropping": "custom",
 					"cls": "laneList",
 					"columns": [
 						{
@@ -297,7 +299,10 @@
 					"method": "ObjectMethods/TaskLists.4dm",
 					"events": [
 						"onSelectionChange",
-						"onDoubleClick"
+						"onDoubleClick",
+						"onBeginDragOver",
+						"onDragOver",
+						"onDrop"
 					]
 				},
 				"lanePanel1": {
@@ -351,6 +356,8 @@
 					"scrollbarVertical": "automatic",
 					"selectionMode": "single",
 					"verticalAlign": "middle",
+					"dragging": "custom",
+					"dropping": "custom",
 					"cls": "laneList",
 					"columns": [
 						{
@@ -399,7 +406,10 @@
 					"method": "ObjectMethods/TaskLists.4dm",
 					"events": [
 						"onSelectionChange",
-						"onDoubleClick"
+						"onDoubleClick",
+						"onBeginDragOver",
+						"onDragOver",
+						"onDrop"
 					]
 				},
 				"lanePanel2": {
@@ -453,6 +463,8 @@
 					"scrollbarVertical": "automatic",
 					"selectionMode": "single",
 					"verticalAlign": "middle",
+					"dragging": "custom",
+					"dropping": "custom",
 					"cls": "laneList",
 					"columns": [
 						{
@@ -501,7 +513,10 @@
 					"method": "ObjectMethods/TaskLists.4dm",
 					"events": [
 						"onSelectionChange",
-						"onDoubleClick"
+						"onDoubleClick",
+						"onBeginDragOver",
+						"onDragOver",
+						"onDrop"
 					]
 				},
 				"lanePanel3": {
@@ -555,6 +570,8 @@
 					"scrollbarVertical": "automatic",
 					"selectionMode": "single",
 					"verticalAlign": "middle",
+					"dragging": "custom",
+					"dropping": "custom",
 					"cls": "laneList",
 					"columns": [
 						{
@@ -603,7 +620,10 @@
 					"method": "ObjectMethods/TaskLists.4dm",
 					"events": [
 						"onSelectionChange",
-						"onDoubleClick"
+						"onDoubleClick",
+						"onBeginDragOver",
+						"onDragOver",
+						"onDrop"
 					]
 				}
 			},

@@ -1,6 +1,4 @@
-If ((Value type(Form.assigneeFilter)=Is object) && (Form.assigneeFilter.index#Null))
-End if
-Form.assigneeValues:=New collection()
+Form.assigneeValues:=New collection("担当者なし")
 Form.assigneeIds:=New collection(0)
 $sel:=ds.Assignees.all().orderBy("fullName asc")
 For each ($a; $sel)

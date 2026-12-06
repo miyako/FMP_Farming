@@ -1,4 +1,4 @@
-#DECLARE()
+#DECLARE($params : Object)
 var $sel : 4D.EntitySelection
 var $max : Integer
 var $t : Object

@@ -44,11 +44,11 @@ If (($data.assigneeID#Null) && ($data.assigneeID>0))
 			$task.kanbanStyle:=$a.kanbanStyle
 		End if
 	Else
-		$task.assigneeID:=0
+		$task.assigneeID:=Null
 		$task.assignedTo:=$data.assignedTo
 	End if
 Else
-	$task.assigneeID:=0
+	$task.assigneeID:=Null
 	$task.assignedTo:=$data.assignedTo
 End if
 

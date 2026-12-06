@@ -16,7 +16,7 @@ Case of
 				$data.style:=Form.style
 				$data.assigneeID:=Form.assigneeID
 				$data.assignedTo:=Form.assignedTo
-				If ((Value type(Form.assigneeFilter)=Is object) && (Form.assigneeFilter.index>0))
+				If ((Value type(Form.assigneeFilter)=Is object) && (Form.assigneeFilter.index#Null))
 					$idx:=Form.assigneeFilter.index
 					If (($idx>=0) && ($idx<Form.assigneeIds.length))
 						$data.assigneeID:=Form.assigneeIds[$idx]

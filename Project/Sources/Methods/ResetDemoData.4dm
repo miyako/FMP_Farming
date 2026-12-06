@@ -1,4 +1,4 @@
-#DECLARE()
+#DECLARE($params : Object)
 var $status : Object
 
 $status:=ImportSeedData

@@ -9,6 +9,7 @@ DerivedData/
 Libraries/
 userPreferences.*/
 output/
+/out/
 
 # Uncomment to ignore the trash
 # Project/Trash
