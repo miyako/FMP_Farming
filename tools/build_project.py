@@ -235,12 +235,12 @@ w("Forms/Board/ObjectMethods/BoardButtons.4dm", """Case of
 		Case of
 			: (FORM Event.objectName="newTaskButton")
 				$data:=New object("isNew"; True; "taskID"; 0)
-				DIALOG("TaskEdit"; $data)
+				OpenModal("TaskEdit"; "タスク編集"; $data)
 				Board_Refresh
 			: (FORM Event.objectName="editTaskButton")
 				If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.id#Null))
 					$data:=New object("isNew"; False; "task"; Form.selectedTask)
-					DIALOG("TaskEdit"; $data)
+					OpenModal("TaskEdit"; "タスク編集"; $data)
 					Board_Refresh
 				End if
 			: (FORM Event.objectName="deleteTaskButton")
@@ -255,10 +255,10 @@ w("Forms/Board/ObjectMethods/BoardButtons.4dm", """Case of
 					End if
 				End if
 			: (FORM Event.objectName="assigneesButton")
-				DIALOG("AssigneeList"; *)
+				OpenModal("AssigneeList"; "担当者一覧"; New object)
 				Board_Refresh
 			: (FORM Event.objectName="settingsButton")
-				DIALOG("Settings"; *)
+				OpenModal("Settings"; "設定"; New object)
 			: (FORM Event.objectName="refreshButton")
 				Board_Refresh
 		End case
@@ -298,7 +298,7 @@ w("Forms/Board/ObjectMethods/TaskLists.4dm", """Case of
 		End case
 		If ((Value type($item)=Is object) && ($item.id#Null))
 			$data:=New object("isNew"; False; "task"; $item)
-			DIALOG("TaskEdit"; $data)
+			OpenModal("TaskEdit"; "タスク編集"; $data)
 			Board_Refresh
 		End if
 	: (FORM Event.code=On Begin Drag Over)
@@ -499,11 +499,11 @@ w("Forms/AssigneeList/ObjectMethods/AssigneeListButtons.4dm", """Case of
 	: (FORM Event.code=On Clicked)
 		Case of
 			: (FORM Event.objectName="newButton")
-				DIALOG("AssigneeEdit"; New object("isNew"; True))
+				OpenModal("AssigneeEdit"; "担当者編集"; New object("isNew"; True))
 				AssigneeList_Load
 			: (FORM Event.objectName="editButton")
 				If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
-					DIALOG("AssigneeEdit"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
+					OpenModal("AssigneeEdit"; "担当者編集"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
 					AssigneeList_Load
 				End if
 			: (FORM Event.objectName="deleteButton")
@@ -521,7 +521,7 @@ w("Forms/AssigneeList/ObjectMethods/AssigneeListButtons.4dm", """Case of
 	End case
 	: (FORM Event.code=On Double Clicked)
 		If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
-			DIALOG("AssigneeEdit"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
+			OpenModal("AssigneeEdit"; "担当者編集"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
 			AssigneeList_Load
 		End if
 End case

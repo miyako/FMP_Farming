@@ -36,7 +36,7 @@ Case of
 		End case
 		If ((Value type($item)=Is object) && ($item.id#Null))
 			$data:=New object("isNew"; False; "task"; $item)
-			DIALOG("TaskEdit"; $data)
+			OpenModal("TaskEdit"; "タスク編集"; $data)
 			Board_Refresh
 		End if
 	: (FORM Event.code=On Begin Drag Over)

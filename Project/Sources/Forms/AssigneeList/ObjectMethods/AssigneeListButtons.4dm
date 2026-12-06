@@ -3,11 +3,11 @@ Case of
 	: (FORM Event.code=On Clicked)
 		Case of
 			: (FORM Event.objectName="newButton")
-				DIALOG("AssigneeEdit"; New object("isNew"; True))
+				OpenModal("AssigneeEdit"; "担当者編集"; New object("isNew"; True))
 				AssigneeList_Load
 			: (FORM Event.objectName="editButton")
 				If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
-					DIALOG("AssigneeEdit"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
+					OpenModal("AssigneeEdit"; "担当者編集"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
 					AssigneeList_Load
 				End if
 			: (FORM Event.objectName="deleteButton")
@@ -25,7 +25,7 @@ Case of
 	End case
 	: (FORM Event.code=On Double Clicked)
 		If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
-			DIALOG("AssigneeEdit"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
+			OpenModal("AssigneeEdit"; "担当者編集"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
 			AssigneeList_Load
 		End if
 End case

@@ -5,12 +5,12 @@ Case of
 		Case of
 			: (FORM Event.objectName="newTaskButton")
 				$data:=New object("isNew"; True; "taskID"; 0)
-				DIALOG("TaskEdit"; $data)
+				OpenModal("TaskEdit"; "タスク編集"; $data)
 				Board_Refresh
 			: (FORM Event.objectName="editTaskButton")
 				If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.id#Null))
 					$data:=New object("isNew"; False; "task"; Form.selectedTask)
-					DIALOG("TaskEdit"; $data)
+					OpenModal("TaskEdit"; "タスク編集"; $data)
 					Board_Refresh
 				End if
 			: (FORM Event.objectName="deleteTaskButton")
@@ -25,10 +25,10 @@ Case of
 					End if
 				End if
 			: (FORM Event.objectName="assigneesButton")
-				DIALOG("AssigneeList"; *)
+				OpenModal("AssigneeList"; "担当者一覧"; New object)
 				Board_Refresh
 			: (FORM Event.objectName="settingsButton")
-				DIALOG("Settings"; *)
+				OpenModal("Settings"; "設定"; New object)
 			: (FORM Event.objectName="refreshButton")
 				Board_Refresh
 		End case
