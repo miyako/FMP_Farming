@@ -113,8 +113,10 @@
 					"selectionMode": "single",
 					"verticalAlign": "middle",
 					"cls": "laneList",
+					"hideSystemHighlight": true,
 					"method": "ObjectMethods/AssigneeListButtons.4dm",
 					"events": [
+						"onSelectionChange",
 						"onDoubleClick"
 					],
 					"columns": [

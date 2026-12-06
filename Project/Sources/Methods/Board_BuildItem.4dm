@@ -40,6 +40,9 @@ $item.styleLabel:=$style
 $dark:=((Form#Null) && (Value type(Form.darkMode)=Is boolean) && Form.darkMode)
 $item.fillColor:=$style="" ? (($dark) ? Board_RGB(42;42;42) : Board_RGB(221;221;221)) : Board_CardFill($style; $dark)
 $item.strokeColor:=$style="" ? (($dark) ? Board_RGB(74;74;74) : Board_RGB(208;208;208)) : Board_CardStroke($style; $dark)
+$item.baseFill:=$item.fillColor
+$item.baseStroke:=$item.strokeColor
+$item.selected:=False
 
 If ($task.startDate#Null)
 	If ($task.endDate#Null)

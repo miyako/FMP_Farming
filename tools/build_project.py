@@ -144,7 +144,7 @@ def lane_listbox(i):
         listboxType="collection", dataSource=f"Form.lane{i}", currentItemSource=f"Form.lane{i}Current",
         rowFillSource="This.fillColor", rowStrokeSource="This.strokeColor", rowHeight="64px",
         resizingMode="legacy", showHeaders=False, scrollbarVertical="automatic", selectionMode="single",
-        verticalAlign="middle", dragging="custom", dropping="custom", cls="laneList")) | {"columns": [
+        verticalAlign="middle", dragging="custom", dropping="custom", cls="laneList", hideSystemHighlight=True)) | {"columns": [
         col("colTitle", "This.title", 150, wordwrap="normal", rowHeightAuto=True, enterable=False, verticalAlign="middle", textAlign="left"),
         col("colPeriod", "This.period", 96, enterable=False, verticalAlign="middle", textAlign="left"),
         col("colAssignee", "This.assigneeName", 84, enterable=False, verticalAlign="middle", textAlign="left"),
@@ -285,6 +285,37 @@ w("Forms/Board/ObjectMethods/TaskLists.4dm", """Case of
 		Else
 			Form.selectedTaskTitle:=""
 		End if
+		$selID:=0
+		If ((Value type(Form.selectedTask)=Is object) && (Form.selectedTask.id#Null))
+			$selID:=Form.selectedTask.id
+		End if
+		$dark:=Form.darkMode
+		$hiFill:=$dark ? Board_RGB(30;58;95) : Board_RGB(219;234;254)
+		$hiStroke:=$dark ? Board_RGB(96;165;250) : Board_RGB(37;99;235)
+		For each ($it; Form.lane0)
+			$hit:=($it.id=$selID)
+			$it.fillColor:=$hit ? $hiFill : $it.baseFill
+			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
+			$it.selected:=$hit
+		End for each
+		For each ($it; Form.lane1)
+			$hit:=($it.id=$selID)
+			$it.fillColor:=$hit ? $hiFill : $it.baseFill
+			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
+			$it.selected:=$hit
+		End for each
+		For each ($it; Form.lane2)
+			$hit:=($it.id=$selID)
+			$it.fillColor:=$hit ? $hiFill : $it.baseFill
+			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
+			$it.selected:=$hit
+		End for each
+		For each ($it; Form.lane3)
+			$hit:=($it.id=$selID)
+			$it.fillColor:=$hit ? $hiFill : $it.baseFill
+			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
+			$it.selected:=$hit
+		End for each
 	: (FORM Event.code=On Double Clicked)
 		Case of
 			: (FORM Event.objectName="laneList0")
@@ -411,9 +442,9 @@ objs["description"] = input_("description", 170, y-2, 320, 90, "Form.description
 y += 100
 objs["message"] = input_("message", 24, y, 466, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
 y += 32
-objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"], defaultButton=True)
-objs["deleteButton"] = button("deleteButton", 300, y, 120, 32, "削除", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"])
-objs["cancelButton"] = button("cancelButton", 360, y, 120, 32, "キャンセル", action="cancel")
+objs["saveButton"] = button("saveButton", 160, y, 100, 32, "保存", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"], defaultButton=True)
+objs["deleteButton"] = button("deleteButton", 270, y, 100, 32, "削除", "ObjectMethods/TaskEditButtons.4dm", events=["onClick"])
+objs["cancelButton"] = button("cancelButton", 380, y, 100, 32, "キャンセル", action="cancel")
 dump("Forms/TaskEdit/form.4DForm", form("TaskEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=620, windowMaxWidth=520, windowMaxHeight=620))
 w("Forms/TaskEdit/method.4dm", """Case of
 	: (FORM Event.code=On Load)
@@ -477,7 +508,7 @@ objs["assigneeList"] = O("listbox", "assigneeList", **base(24, 100, 712, 420,
     listboxType="collection", dataSource="Form.assignees", currentItemSource="Form.selectedAssignee",
     rowFillSource="This.fillColor", rowStrokeSource="This.strokeColor", rowHeight="56px",
     resizingMode="legacy", showHeaders=True, scrollbarVertical="automatic", selectionMode="single",
-    verticalAlign="middle", cls="laneList", method="ObjectMethods/AssigneeListButtons.4dm", events=["onDoubleClick"]))
+    verticalAlign="middle", cls="laneList", hideSystemHighlight=True, method="ObjectMethods/AssigneeListButtons.4dm", events=["onSelectionChange", "onDoubleClick"]))
 objs["assigneeList"]["columns"] = [
     col("colName", "This.fullName", 160, truncateMode="none"),
     col("colDept", "This.department", 140, truncateMode="none"),
@@ -519,6 +550,20 @@ w("Forms/AssigneeList/ObjectMethods/AssigneeListButtons.4dm", """Case of
 					End if
 				End if
 	End case
+	: (FORM Event.code=On Selection Change)
+		$selID:=0
+		If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
+			$selID:=Form.selectedAssignee.id
+		End if
+		$dark:=Form.darkMode
+		$hiFill:=$dark ? Board_RGB(30;58;95) : Board_RGB(219;234;254)
+		$hiStroke:=$dark ? Board_RGB(96;165;250) : Board_RGB(37;99;235)
+		For each ($it; Form.assignees)
+			$hit:=($it.id=$selID)
+			$it.fillColor:=$hit ? $hiFill : $it.baseFill
+			$it.strokeColor:=$hit ? $hiStroke : $it.baseStroke
+			$it.selected:=$hit
+		End for each
 	: (FORM Event.code=On Double Clicked)
 		If ((Value type(Form.selectedAssignee)=Is object) && (Form.selectedAssignee.id#Null))
 			OpenModal("AssigneeEdit"; "担当者編集"; New object("isNew"; False; "assignee"; Form.selectedAssignee))
@@ -545,9 +590,9 @@ objs["kanbanStyle"] = dropdown("kanbanStyle", 170, y-2, 320, 28, "Form.kanbanSty
 y += 44
 objs["message"] = input_("message", 24, y, 466, 22, "Form.message", "text", cls="messageText", enterable=False, borderStyle="none")
 y += 32
-objs["saveButton"] = button("saveButton", 170, y, 120, 32, "保存", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"], defaultButton=True)
-objs["deleteButton"] = button("deleteButton", 300, y, 120, 32, "削除", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"])
-objs["cancelButton"] = button("cancelButton", 360, y, 120, 32, "キャンセル", action="cancel")
+objs["saveButton"] = button("saveButton", 160, y, 100, 32, "保存", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"], defaultButton=True)
+objs["deleteButton"] = button("deleteButton", 270, y, 100, 32, "削除", "ObjectMethods/AssigneeEditButtons.4dm", events=["onClick"])
+objs["cancelButton"] = button("cancelButton", 380, y, 100, 32, "キャンセル", action="cancel")
 dump("Forms/AssigneeEdit/form.4DForm", form("AssigneeEdit", "method.4dm", objs, list(objs.keys()), windowMinWidth=520, windowMinHeight=480, windowMaxWidth=520, windowMaxHeight=480))
 w("Forms/AssigneeEdit/method.4dm", """Case of
 	: (FORM Event.code=On Load)
@@ -768,6 +813,7 @@ var $bg : Integer
 var $dark : Boolean
 OBJECT GET RGB COLORS(*; "refColorScheme"; $fg; $bg)
 $dark:=($bg<8421504)
+Form.darkMode:=$dark
 Form.assignees:=New collection()
 $sel:=ds.Assignees.all().orderBy("fullName asc")
 For each ($a; $sel)
@@ -783,6 +829,9 @@ For each ($a; $sel)
 	$item.kanbanStyle:=$a.kanbanStyle
 	$item.fillColor:=Board_CardFill($a.kanbanStyle; $dark)
 	$item.strokeColor:=Board_CardStroke($a.kanbanStyle; $dark)
+	$item.baseFill:=$item.fillColor
+	$item.baseStroke:=$item.strokeColor
+	$item.selected:=False
 	Form.assignees.push($item)
 End for each
 Form.selectedAssignee:=Null

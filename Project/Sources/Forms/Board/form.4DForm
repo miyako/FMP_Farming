@@ -251,6 +251,7 @@
 					"dragging": "custom",
 					"dropping": "custom",
 					"cls": "laneList",
+					"hideSystemHighlight": true,
 					"columns": [
 						{
 							"name": "colTitle",
@@ -358,6 +359,7 @@
 					"dragging": "custom",
 					"dropping": "custom",
 					"cls": "laneList",
+					"hideSystemHighlight": true,
 					"columns": [
 						{
 							"name": "colTitle",
@@ -465,6 +467,7 @@
 					"dragging": "custom",
 					"dropping": "custom",
 					"cls": "laneList",
+					"hideSystemHighlight": true,
 					"columns": [
 						{
 							"name": "colTitle",
@@ -572,6 +575,7 @@
 					"dragging": "custom",
 					"dropping": "custom",
 					"cls": "laneList",
+					"hideSystemHighlight": true,
 					"columns": [
 						{
 							"name": "colTitle",
