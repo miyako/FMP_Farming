@@ -471,8 +471,8 @@ objs["bgAssigneeList"] = rect("bgAssigneeList", 0, 0, 760, 560, "dialogBackgroun
 objs["title"] = text("title", 24, 20, 300, 28, "担当者一覧", "dialogTitle")
 objs["newButton"] = button("newButton", 560, 16, 90, 32, "新規", "ObjectMethods/AssigneeListButtons.4dm", events=["onClick"])
 objs["editButton"] = button("editButton", 660, 16, 80, 32, "編集", "ObjectMethods/AssigneeListButtons.4dm", events=["onClick"])
-objs["deleteButton"] = button("deleteButton", 600, 56, 80, 32, "削除", "ObjectMethods/AssigneeListButtons.4dm", events=["onClick"])
-objs["closeButton"] = button("closeButton", 690, 56, 50, 32, "閉じる", action="cancel")
+objs["deleteButton"] = button("deleteButton", 596, 56, 76, 32, "削除", "ObjectMethods/AssigneeListButtons.4dm", events=["onClick"])
+objs["closeButton"] = button("closeButton", 680, 56, 60, 32, "閉じる", action="cancel")
 objs["assigneeList"] = O("listbox", "assigneeList", **base(24, 100, 712, 420,
     listboxType="collection", dataSource="Form.assignees", currentItemSource="Form.selectedAssignee",
     rowFillSource="This.fillColor", rowStrokeSource="This.strokeColor", rowHeight="56px",

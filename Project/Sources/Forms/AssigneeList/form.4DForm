@@ -72,9 +72,9 @@
 				"deleteButton": {
 					"type": "button",
 					"name": "deleteButton",
-					"left": 600,
+					"left": 596,
 					"top": 56,
-					"width": 80,
+					"width": 76,
 					"height": 32,
 					"text": "削除",
 					"style": "regular",
@@ -86,9 +86,9 @@
 				"closeButton": {
 					"type": "button",
 					"name": "closeButton",
-					"left": 690,
+					"left": 680,
 					"top": 56,
-					"width": 50,
+					"width": 60,
 					"height": 32,
 					"text": "閉じる",
 					"style": "regular",
