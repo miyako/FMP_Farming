@@ -6,8 +6,8 @@
 .lanePanel { fill: #FFFFFF; stroke: #D1D5DB; borderRadius: 10; }
 .laneTitle { stroke: #111827; fontSize: 15px; fontWeight: bold; }
 .laneCount { stroke: #6B7280; fontSize: 12px; }
-.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; stroke: automatic; }
-listbox.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; stroke: automatic; }
+.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; stroke: #111827; }
+listbox.laneList { fill: #FFFFFF; alternateFill: automaticAlternate; stroke: #111827; }
 .formControl { stroke: automatic; }
 .dialogBackground { fill: #FFFFFF; stroke: #D1D5DB; }
 .dialogTitle { stroke: #111827; fontSize: 18px; fontWeight: bold; }
@@ -25,8 +25,8 @@ rectangle.refColorScheme { fill: #F3F6FA; visibility: hidden; }
 	.lanePanel { fill: #263142; stroke: #3A4356; }
 	.laneTitle { stroke: #F3F4F6; }
 	.laneCount { stroke: #9CA3AF; }
-	.laneList { fill: #263142; }
-	listbox.laneList { fill: #263142; }
+	.laneList { fill: #263142; stroke: #F3F4F6; }
+	listbox.laneList { fill: #263142; stroke: #F3F4F6; }
 	.dialogBackground { fill: #263142; stroke: #3A4356; }
 	.dialogTitle { stroke: #F3F4F6; }
 	.fieldLabel { stroke: #D1D5DB; }

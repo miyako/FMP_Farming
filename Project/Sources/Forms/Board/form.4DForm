@@ -15,7 +15,7 @@
 	"windowMinHeight": 720,
 	"windowMaxWidth": 1200,
 	"windowMaxHeight": 720,
-	"rightMargin": 16,
+	"rightMargin": 0,
 	"bottomMargin": 16,
 	"pages": [
 		{
